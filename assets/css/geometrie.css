@@ -78,3 +78,8 @@
 @keyframes tape-eclat2 { 0% { transform: scale(.4); opacity: 0 } 45% { transform: scale(1.2); opacity: 1 } 100% { transform: scale(1); opacity: 1 } }
 @keyframes tape-coeur2 { 0% { transform: scale(1) } 35% { transform: scale(1.14) } 60% { transform: scale(.97) } 100% { transform: scale(1) } }
 .reduce .illu .tape, .reduce .illu .tape-eclat, .reduce .illu .tape-coeur { animation: none !important; transform: none !important; opacity: 1 !important; }
+
+/* Paysage en bas de section (10 déc. 2026) : la bande prend toute la hauteur de son dessin (960 × 300),
+   il ne remonte plus par-dessus le contenu au-dessus sur les écrans larges. */
+[data-illu="paysage"][data-progress] { height: clamp(120px, 31.25vw, 720px); margin-top: clamp(20px, 3vw, 50px); overflow: hidden; }
+[data-illu="paysage"][data-progress] svg { height: 100%; overflow: hidden; }

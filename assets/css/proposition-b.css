@@ -15,32 +15,7 @@ main { position: relative; z-index: 1; background: var(--page-bg, var(--papier))
 .b-titre .ln:nth-child(even) { transform: translate3d(calc(var(--p, 0) * 16vw), 0, 0); }
 .b-hero .a-actions, .b-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: clamp(30px, 3.4vw, 50px); }
 
-/* ---------- 2. L'écran qui s'ouvre ---------- */
-.b-film { position: relative; height: 240vh; margin-top: clamp(30px, 4vw, 60px); }
-.b-film-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
-.b-film { --q: calc(1 - min(1, var(--p, 0) * 1.45)); }
-.b-film figure {
-  position: absolute; inset: 0; margin: 0; background: var(--prune-900);
-  clip-path: inset(calc(var(--q) * 36vh) calc(var(--q) * 8vw) round calc(var(--q) * 24px + 0px));
-}
-.b-film img { width: 100%; height: 100%; object-fit: cover; scale: calc(1.35 - (1 - var(--q)) * .35); }
-.b-film figure::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(43,15,36,.82), rgba(43,15,36,0) 55%); opacity: calc((var(--p, 0) - .5) * 2.4); }
-.b-film-txt {
-  position: absolute; left: 0; right: 0; bottom: clamp(36px, 8vh, 90px); color: var(--papier);
-  display: grid; grid-template-columns: 2fr 1fr; gap: var(--gut); align-items: end;
-  opacity: calc((var(--p, 0) - .6) * 3.4);
-  transform: translate3d(0, calc((1 - min(1, max(0, (var(--p, 0) - .58) * 2.6))) * 50px), 0);
-}
-.b-film-txt p:first-child { font-family: var(--f-titre); font-weight: 340; font-size: clamp(28px, 3.4vw, 58px); line-height: 1.08; letter-spacing: -0.02em; font-variation-settings: "SOFT" 60; }
-.b-film-txt em { font-style: italic; color: var(--or-300); font-variation-settings: "SOFT" 100, "WONK" 1; }
-.b-film-txt .b-label { color: rgba(251,247,241,.8); justify-self: end; text-align: right; }
-@media (max-width: 760px) {
-  .b-film { height: 200vh; }
-  .b-film figure { clip-path: inset(calc(var(--q) * 30vh) calc(var(--q) * 5vw) round calc(var(--q) * 18px)); }
-  .b-film-txt { grid-template-columns: 1fr; }
-  .b-film-txt .b-label { justify-self: start; text-align: left; }
-}
-.reduce .b-film { height: auto; } .reduce .b-film-sticky { position: relative; }
+/* ---------- 2. L'écran qui s'ouvre : voir « Héros zoom » en fin de fichier ---------- */
 
 /* ---------- Manifeste qui se remplit ---------- */
 .b-manif { position: relative; height: 230vh; }
@@ -290,19 +265,6 @@ main { position: relative; z-index: 1; background: var(--page-bg, var(--papier))
   .b-hin--option { display: none; }
 }
 
-/* L'écran qui s'ouvre : une phrase occupe le haut avant que la photo ne s'agrandisse, puis s'efface */
-.b-film-avant {
-  position: absolute; z-index: 1; left: var(--gut, 24px); right: var(--gut, 24px); top: clamp(64px, 11vh, 130px);
-  max-width: 26ch; margin: 0 auto; text-align: center;
-  font-family: var(--f-titre); font-weight: 340; color: var(--prune);
-  font-size: clamp(26px, 3vw, 54px); line-height: 1.1; letter-spacing: -0.02em; font-variation-settings: "SOFT" 60;
-  opacity: clamp(0, calc((var(--q, 1) - .74) * 4.5), 1);
-  transform: translate3d(0, calc((1 - var(--q, 1)) * -70px), 0);
-}
-.b-film-avant em { font-style: italic; color: var(--terracotta); font-variation-settings: "SOFT" 100, "WONK" 1; }
-.reduce .b-film-sticky { height: auto; }
-.reduce .b-film-avant { position: static; opacity: 1; transform: none; padding: 60px 0 40px; }
-.reduce .b-film figure { position: relative; height: 100vh; }
 
 /* Manifeste : un peu plus grand */
 .b-manif-txt { font-size: clamp(34px, 5vw, 92px); max-width: 23ch; }
@@ -310,3 +272,38 @@ main { position: relative; z-index: 1; background: var(--page-bg, var(--papier))
 /* Pied de page : le nom n'est plus coupé (l'animation finit avant le bas de page, marge sous les lettres) */
 .b-mot { padding-bottom: .02em; }
 .b-mot span { line-height: 1.02; padding-bottom: .06em; transform: translate3d(0, calc((1 - min(1, var(--p, 1) * 1.9)) * 60%), 0); }
+
+/* ==========================================================================
+   Héros « zoom » (10 déc. 2026) : au défilement, on entre dans la photo du titre
+   jusqu'au plein écran ; le titre grandit en même temps et s'efface (assets/js/zoom-heros.js).
+   ========================================================================== */
+.b-zoom { position: relative; padding: 0; overflow: visible; }
+.b-zoom-sticky { position: relative; }
+.b-zoom-scene .container { padding-top: clamp(40px, 6vw, 90px); }
+.b-zoom-img { position: relative; margin: clamp(30px, 4vw, 60px) 0 0; height: 90vh; height: 90svh; overflow: hidden; background: var(--prune-900); }
+.b-zoom-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.b-zoom-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(43,15,36,.88), rgba(43,15,36,.55) 34%, rgba(43,15,36,0) 62%); opacity: var(--t, 1); }
+@media (max-width: 760px) { .b-zoom-img::after { background: linear-gradient(0deg, rgba(43,15,36,.92), rgba(43,15,36,.7) 45%, rgba(43,15,36,0) 78%); } }
+.b-zoom-txt {
+  position: absolute; left: 0; right: 0; bottom: clamp(36px, 8vh, 90px); color: var(--papier); text-align: left;
+  display: grid; grid-template-columns: 2fr 1fr; gap: 14px var(--gut); align-items: end;
+  opacity: var(--t, 1); transform: translate3d(0, calc((1 - var(--t, 1)) * 40px), 0);
+}
+.b-zoom-phrase { font-family: var(--f-titre); font-weight: 340; font-size: clamp(30px, 3.8vw, 66px); line-height: 1.06; letter-spacing: -0.02em; font-variation-settings: "SOFT" 60; text-wrap: balance; }
+.b-zoom-lede { grid-column: 1; font-size: clamp(16px, 1.25vw, 20px); line-height: 1.55; max-width: 54ch; color: rgba(251, 247, 241, .9); }
+.b-zoom-txt em { font-style: italic; color: var(--or-300); font-variation-settings: "SOFT" 100, "WONK" 1; }
+.b-zoom-txt .b-label { grid-column: 2; grid-row: 1 / span 2; justify-self: end; text-align: right; color: rgba(251, 247, 241, .8); }
+
+/* Mode animé : une scène fixe pendant trois écrans de défilement */
+.js:not(.reduce) .b-zoom { height: 300vh; height: 300svh; }
+.js:not(.reduce) .b-zoom-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.js:not(.reduce) .b-zoom-scene { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding-top: var(--hd-h); will-change: transform, opacity; }
+.js:not(.reduce) .b-zoom-scene .container { padding-top: 0; }
+.js:not(.reduce) .b-zoom-img { position: absolute; left: 0; top: 0; margin: 0; width: 0; height: 0; opacity: 0; pointer-events: none; contain: strict; will-change: transform; }
+.js:not(.reduce) .b-zoom-txt { --t: 0; pointer-events: none; }
+.js:not(.reduce) .b-zoom.is-plein .b-zoom-txt { pointer-events: auto; }
+@media (max-width: 760px) {
+  .js:not(.reduce) .b-zoom { height: 250vh; height: 250svh; }
+  .b-zoom-txt { grid-template-columns: 1fr; }
+  .b-zoom-txt .b-label { grid-column: 1; grid-row: auto; justify-self: start; text-align: left; }
+}
