@@ -1,0 +1,52 @@
+/* WDIF · Mosaïques géométriques et illustrations (voir assets/js/geometrie.js) */
+
+/* ---------- Mosaïques ---------- */
+.geo { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: var(--gap, 0px); }
+.geo-t { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: var(--rt, 0); }
+.geo-t svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+.geo-t .s, .geo-t .f { transform-box: view-box; transform-origin: 50% 50%; }
+.geo-t .s { transform: rotate(calc(var(--p, 0) * var(--spin, 0deg))); }
+.geo-spin { --spin: 180deg; }
+.geo-t .f {
+  transform: rotate(calc(var(--r, 0deg) + var(--hv, 0deg))) scale(var(--sc, 1));
+  transition: transform 1.1s var(--ease-back) calc(var(--i, 0) * 60ms);
+}
+.js .geo:not(.is-in) .geo-t .f { --sc: 0; }
+.geo.is-done .geo-t .f { transition-delay: 0s; transition-duration: .7s; }
+@media (hover: hover) { .geo-t:not(.geo-img):hover .f { --hv: 90deg; } }
+
+/* Photos découpées dans une forme */
+.geo-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.4s var(--ease-out) calc(var(--i, 0) * 60ms); }
+.geo-img { transition: clip-path 1.1s var(--ease-out) calc(var(--i, 0) * 60ms); clip-path: inset(0 0 0 0); }
+.js .geo:not(.is-in) .geo-img { clip-path: inset(100% 0 0 0); }
+.js .geo:not(.is-in) .geo-img img { transform: scale(1.25); }
+.geo-carre { border-radius: 0; }
+.geo-arrondi { border-radius: 22px; }
+.geo-arche { border-radius: 999px 999px 0 0; }
+.geo-rond { border-radius: 50%; }
+.geo-pilule { border-radius: 999px; }
+.geo-feuille { border-radius: 100% 0; }
+.geo-feuille2 { border-radius: 0 100%; }
+.geo-quart { border-top-right-radius: 100%; }
+.geo-quart2 { border-top-left-radius: 100%; }
+@media (hover: hover) { .geo-img:hover img { transform: scale(1.06); } }
+
+/* ---------- Illustrations ---------- */
+.illu svg { display: block; width: 100%; height: auto; overflow: visible; }
+.illu .p {
+  transform-box: fill-box; transform-origin: 50% 100%;
+  transition: transform 1s var(--ease-back) calc(var(--d, 0) * 85ms), opacity .5s ease calc(var(--d, 0) * 85ms);
+}
+.js .illu:not(.is-in) .p { transform: translateY(16px) scale(.55); opacity: 0; }
+.illu .flotte { transform-box: view-box; transform: translateY(calc((var(--p, .5) - .5) * -36px)); }
+
+/* ---------- Mouvement réduit ---------- */
+.reduce .geo-t .f, .reduce .geo-t .s, .reduce .illu .p, .reduce .illu .flotte, .reduce .geo-img, .reduce .geo-img img { transition: none !important; }
+.reduce .geo .geo-t .f { --sc: 1; }
+.reduce .geo-t .s, .reduce .illu .flotte { transform: none; }
+.reduce .geo-img { clip-path: none; }
+.reduce .geo-img img { transform: none; }
+.reduce .illu .p { transform: none; opacity: 1; }
+
+/* Hauteur des lignes calculée par geometrie.js : chaque tuile remplit exactement sa zone */
+.geo.geo-lignes > .geo-t { aspect-ratio: auto !important; }

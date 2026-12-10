@@ -1,0 +1,9 @@
+# Fichiers de travail, gardés sur le poste mais pas publiés
+_livraison/
+outils/
+assets/img/_sources-gemini/
+assets/img/photos/_reserve/
+assets/img/photos/credits.json
+*.py
+Thumbs.db
+desktop.ini
