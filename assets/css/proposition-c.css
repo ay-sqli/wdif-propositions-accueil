@@ -62,7 +62,9 @@ main { position: relative; z-index: 1; background: var(--page-bg, var(--papier))
 
 /* ---------- Ruban de mots piloté par le défilement ---------- */
 .c-ruban { position: relative; z-index: 3; padding: 14px 0; overflow: hidden; background: var(--prune); color: var(--papier); transform: rotate(-2deg); margin: 30px -2vw 0; }
-.c-ruban.alt { background: var(--terracotta-700); transform: rotate(1.4deg); margin-top: -18px; }
+/* Les deux rubans s'écartent en V au lieu de se croiser : l'écart (3,2vw + 12 px) compense leurs pentes opposées
+   jusqu'au bord de l'écran, aucun mot n'est caché par l'autre ruban (10 déc. 2026). */
+.c-ruban.alt { background: var(--terracotta-700); transform: rotate(1.4deg); margin-top: calc(3.2vw + 12px); }
 .c-ruban p { white-space: nowrap; font-family: var(--f-titre); font-style: italic; font-weight: 340; font-size: clamp(30px, 4.4vw, 72px); line-height: 1.1; font-variation-settings: "SOFT" 100, "WONK" 1; transform: translate3d(calc(var(--p, 0) * -38%), 0, 0); }
 .c-ruban.alt p { transform: translate3d(calc(-38% + var(--p, 0) * 38%), 0, 0); }
 .c-ruban span { color: var(--or-300); font-style: normal; margin: 0 .35em; }

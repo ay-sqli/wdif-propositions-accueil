@@ -197,9 +197,12 @@ main { position: relative; z-index: 1; background: var(--page-bg, var(--papier))
 .a-marque em { font-style: italic; color: var(--terracotta-200); font-variation-settings: "SOFT" 100, "WONK" 1; }
 .a-footer .ft-legal { border-color: rgba(251,247,241,.18); }
 .a-footer .ft-note { font-size: 13px; opacity: .72; max-width: 46em; }
+/* Pied de page en rideau : épinglé derrière la page, révélé à la fin. Seulement quand il tient en entier sous
+   l'en-tête (classe .rideau posée par assets/js/rideau.js), sinon sa frise passe sous le menu.
+   La page remonte sous l'en-tête pour que le pied de page ne se voie pas entre le menu et le titre à l'arrivée. */
 @media (min-width: 900px) and (min-height: 720px) {
-  .js:not(.reduce) .a-footer { position: sticky; bottom: 0; }
-  .js:not(.reduce) main { border-radius: 0 0 56px 56px; box-shadow: 0 50px 90px rgba(43, 15, 36, .38); }
+  .js.rideau:not(.reduce) .a-footer { position: sticky; bottom: 0; }
+  .js.rideau:not(.reduce) main { margin-top: calc(var(--hd-h) * -1); padding-top: var(--hd-h); border-radius: 0 0 56px 56px; box-shadow: 0 50px 90px rgba(43, 15, 36, .38); }
 }
 
 /* ---------- Icônes ---------- */
