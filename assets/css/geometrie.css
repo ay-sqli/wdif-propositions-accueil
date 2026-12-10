@@ -50,3 +50,31 @@
 
 /* Hauteur des lignes calculée par geometrie.js : chaque tuile remplit exactement sa zone */
 .geo.geo-lignes > .geo-t { aspect-ratio: auto !important; }
+
+/* ---------- Soutenir : les mains se tapent dans la main (10 déc. 2026) ----------
+   Une seule fois quand l'illustration entre à l'écran (moins de 2 s), puis de nouveau au survol. */
+.illu .tape { transform-box: view-box; }
+.illu .tape-g { transform-origin: 177px 292px; }
+.illu .tape-d { transform-origin: 303px 292px; }
+.illu .tape-eclat, .illu .tape-coeur { transform-box: view-box; transform-origin: 240px 150px; }
+.illu .tape-coeur { transform-origin: 240px 100px; }
+.js .illu:not(.is-in) .tape-g { transform: rotate(-26deg); opacity: 0; }
+.js .illu:not(.is-in) .tape-d { transform: rotate(26deg); opacity: 0; }
+.js .illu:not(.is-in) .tape-eclat, .js .illu:not(.is-in) .tape-coeur { transform: scale(0); opacity: 0; }
+.illu.is-in .tape-g { animation: tape-g 1s cubic-bezier(.3, .7, .3, 1) .25s both; }
+.illu.is-in .tape-d { animation: tape-d 1s cubic-bezier(.3, .7, .3, 1) .25s both; }
+.illu.is-in .tape-eclat { animation: tape-eclat .7s cubic-bezier(.2, .9, .3, 1.3) .7s both; }
+.illu.is-in .tape-coeur { animation: tape-coeur 1.1s cubic-bezier(.2, .9, .3, 1.2) .9s both; }
+.illu.is-in:hover .tape-g { animation-name: tape-g2; animation-delay: 0s; }
+.illu.is-in:hover .tape-d { animation-name: tape-d2; animation-delay: 0s; }
+.illu.is-in:hover .tape-eclat { animation-name: tape-eclat2; animation-delay: .42s; }
+.illu.is-in:hover .tape-coeur { animation-name: tape-coeur2; animation-delay: .5s; }
+@keyframes tape-g { 0% { transform: rotate(-26deg); opacity: 0 } 25% { opacity: 1 } 45% { transform: rotate(-30deg) } 62% { transform: rotate(3deg) } 76% { transform: rotate(-2deg) } 100% { transform: rotate(0); opacity: 1 } }
+@keyframes tape-d { 0% { transform: rotate(26deg); opacity: 0 } 25% { opacity: 1 } 45% { transform: rotate(30deg) } 62% { transform: rotate(-3deg) } 76% { transform: rotate(2deg) } 100% { transform: rotate(0); opacity: 1 } }
+@keyframes tape-eclat { 0% { transform: scale(.3); opacity: 0 } 40% { transform: scale(1.18); opacity: 1 } 100% { transform: scale(1); opacity: 1 } }
+@keyframes tape-coeur { 0% { transform: scale(0); opacity: 0 } 35% { transform: scale(1.12); opacity: 1 } 55% { transform: scale(.96) } 75% { transform: scale(1.06) } 100% { transform: scale(1); opacity: 1 } }
+@keyframes tape-g2 { 0% { transform: rotate(0) } 40% { transform: rotate(-22deg) } 62% { transform: rotate(3deg) } 80% { transform: rotate(-1deg) } 100% { transform: rotate(0) } }
+@keyframes tape-d2 { 0% { transform: rotate(0) } 40% { transform: rotate(22deg) } 62% { transform: rotate(-3deg) } 80% { transform: rotate(1deg) } 100% { transform: rotate(0) } }
+@keyframes tape-eclat2 { 0% { transform: scale(.4); opacity: 0 } 45% { transform: scale(1.2); opacity: 1 } 100% { transform: scale(1); opacity: 1 } }
+@keyframes tape-coeur2 { 0% { transform: scale(1) } 35% { transform: scale(1.14) } 60% { transform: scale(.97) } 100% { transform: scale(1) } }
+.reduce .illu .tape, .reduce .illu .tape-eclat, .reduce .illu .tape-coeur { animation: none !important; transform: none !important; opacity: 1 !important; }

@@ -259,3 +259,21 @@ main { overflow-x: clip; }
 /* Pied de page : frise de papiers découpés en or et terracotta sur le prune */
 .c-frise-ft { margin-bottom: clamp(30px, 4vw, 60px); }
 @media (max-width: 760px) { .c-frise-ft { --cols: 6 !important; } .c-frise-ft .geo-t:nth-child(n+7) { display: none; } }
+
+/* ==========================================================================
+   Retouches du 10 déc. 2026 (retours du client)
+   ========================================================================== */
+/* L'illustration collée garde sa propre forme : les règles de la photo (arche, pilule, rond) ne la touchent plus */
+.c-feuille:nth-child(n) .c-feuille-img > .c-feuille-illu { aspect-ratio: auto; border-radius: 18px; width: 58%; margin: 0; }
+@media (max-width: 900px) { .c-feuille:nth-child(n) .c-feuille-img > .c-feuille-illu { width: 50%; } }
+/* La pastille reste en haut, l'illustration en bas : elles ne se croisent pas */
+.c-feuille-img .c-badge { top: 6%; }
+
+/* Le fil de l'agenda (assets/js/fil-agenda.js) : il passe par la punaise de chaque carte et traverse les cartes */
+.c-fil { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; overflow: visible; }
+.c-fil-trait { fill: none; stroke: var(--terracotta); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: .85; }
+.c-fil-punaise .tete { fill: var(--or); }
+.c-fil-punaise .ombre { fill: rgba(42, 28, 37, .26); }
+.c-fil-punaise .reflet { fill: rgba(255, 255, 255, .6); }
+.c-ancre { position: absolute; top: 19px; left: 50%; width: 0; height: 0; pointer-events: none; }
+.a-un-fil .c-note::before { content: none; }

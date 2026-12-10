@@ -267,3 +267,46 @@ main { position: relative; z-index: 1; background: var(--page-bg, var(--papier))
 /* Pied de page : frise de formes */
 .b-frise-ft { --cols: 18; }
 @media (max-width: 760px) { .b-frise-ft { --cols: 9 !important; } .b-frise-ft .geo-t:nth-child(n+10) { display: none; } }
+
+/* ==========================================================================
+   Retouches du 10 déc. 2026 (retours du client)
+   ========================================================================== */
+/* Héros : les photos et les formes vivent dans la phrase, entre les mots */
+.b-hin {
+  display: inline-block; position: relative; vertical-align: -0.04em; height: .8em; margin: 0 .04em;
+  overflow: hidden; scale: 0; rotate: -12deg;
+  transition: scale 1s var(--ease-back) var(--dl, .5s), rotate 1s var(--ease-back) var(--dl, .5s);
+}
+.b-titre.is-in .b-hin, .reduce .b-hin { scale: 1; rotate: 0deg; }
+.b-hin img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.b-hin--pilule { width: 1.62em; border-radius: 999px; }
+.b-hin--rond { width: .8em; border-radius: 50%; }
+.b-hin--geo { width: .8em; overflow: visible; }
+.b-hin--geo .geo { width: 100%; }
+@media (max-width: 600px) {
+  .b-hin { height: .7em; }
+  .b-hin--pilule { width: 1.3em; }
+  .b-hin--rond, .b-hin--geo { width: .7em; }
+  .b-hin--option { display: none; }
+}
+
+/* L'écran qui s'ouvre : une phrase occupe le haut avant que la photo ne s'agrandisse, puis s'efface */
+.b-film-avant {
+  position: absolute; z-index: 1; left: var(--gut, 24px); right: var(--gut, 24px); top: clamp(64px, 11vh, 130px);
+  max-width: 26ch; margin: 0 auto; text-align: center;
+  font-family: var(--f-titre); font-weight: 340; color: var(--prune);
+  font-size: clamp(26px, 3vw, 54px); line-height: 1.1; letter-spacing: -0.02em; font-variation-settings: "SOFT" 60;
+  opacity: clamp(0, calc((var(--q, 1) - .74) * 4.5), 1);
+  transform: translate3d(0, calc((1 - var(--q, 1)) * -70px), 0);
+}
+.b-film-avant em { font-style: italic; color: var(--terracotta); font-variation-settings: "SOFT" 100, "WONK" 1; }
+.reduce .b-film-sticky { height: auto; }
+.reduce .b-film-avant { position: static; opacity: 1; transform: none; padding: 60px 0 40px; }
+.reduce .b-film figure { position: relative; height: 100vh; }
+
+/* Manifeste : un peu plus grand */
+.b-manif-txt { font-size: clamp(34px, 5vw, 92px); max-width: 23ch; }
+
+/* Pied de page : le nom n'est plus coupé (l'animation finit avant le bas de page, marge sous les lettres) */
+.b-mot { padding-bottom: .02em; }
+.b-mot span { line-height: 1.02; padding-bottom: .06em; transform: translate3d(0, calc((1 - min(1, var(--p, 1) * 1.9)) * 60%), 0); }

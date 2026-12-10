@@ -375,3 +375,52 @@ body { background: var(--page-bg, var(--papier)); transition: background-color 1
 .propbar .pb-choisir { background: var(--or-300); color: var(--prune-900); opacity: 1; font-weight: 800; }
 .propbar .pb-choisir:hover { background: var(--papier); }
 @media (max-width: 420px) { .propbar a[href="icones.html"]:not([aria-current]) { display: none; } }
+
+/* ---------- Bandeau 211 en fiche (10 déc. 2026) ----------
+   Une fiche de papier : lignes, marge rouge, coin replié, tampon « 211 ». */
+.urgence {
+  position: relative; grid-template-columns: 92px 1fr; gap: 18px 30px; align-items: center;
+  padding: 30px clamp(26px, 4vw, 56px) 30px 28px; border: 0; border-radius: 4px;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 31px, rgba(43, 15, 36, .065) 31px 32px) 0 14px / 100% 100% no-repeat,
+    #FFFDF9;
+  box-shadow: 0 1px 1px rgba(42, 28, 37, .06), 0 6px 14px rgba(42, 28, 37, .06), 0 26px 48px -24px rgba(42, 28, 37, .38);
+}
+.urgence::before { content: ""; position: absolute; top: 0; bottom: 0; left: 135px; width: 2px; background: rgba(184, 85, 49, .32); }
+.urgence::after {
+  content: ""; position: absolute; top: 0; right: 0; width: 38px; height: 38px;
+  background: linear-gradient(225deg, var(--papier) 0 50%, #EADFCF 50% 100%);
+  border-bottom-left-radius: 6px; box-shadow: -4px 4px 8px rgba(42, 28, 37, .1);
+}
+.urg-tampon {
+  width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center; align-content: center; gap: 2px;
+  border: 2px dashed var(--terracotta); background: rgba(184, 85, 49, .06); color: var(--terracotta-700); rotate: -8deg;
+}
+.urgence .urg-tampon .ic { width: 24px; height: 24px; margin: 0; stroke-width: 1.6; }
+.urg-tampon b { font-family: var(--f-titre); font-weight: 500; font-size: 30px; line-height: 1; letter-spacing: -0.02em; color: var(--prune); }
+.urgence p { position: relative; font-size: 16.5px; line-height: 1.6; padding-left: 8px; }
+.urgence p strong { display: block; margin-bottom: 4px; font-family: var(--f-titre); font-weight: 420; font-size: clamp(20px, 1.8vw, 24px); line-height: 1.2; }
+@media (max-width: 600px) {
+  .urgence { grid-template-columns: 1fr; padding: 26px 22px 24px 30px; }
+  .urgence::before { left: 16px; }
+  .urg-tampon { width: 74px; height: 74px; }
+  .urg-tampon b { font-size: 24px; }
+  .urgence p { padding-left: 0; }
+}
+
+/* ---------- Icônes animées (10 déc. 2026) ----------
+   Le trait se dessine quand l'icône entre à l'écran, puis l'accent (or) apparaît d'un petit rebond. Une seule fois.
+   Au survol d'un bouton, d'une nouvelle ou d'une porte, l'icône fait un petit saut. Rien sous « mouvement réduit ». */
+@property --ic-s { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --ic-o { syntax: '<number>'; inherits: true; initial-value: 1; }
+.ic.ic-pret { stroke-dasharray: 1; stroke-dashoffset: 1; --ic-s: 0; --ic-o: 0; }
+.ic.ic-pret.ic-vu {
+  animation: ic-trace .95s cubic-bezier(.45, 0, .2, 1) var(--ic-d, 0s) both, ic-accent .6s cubic-bezier(.3, 1.6, .5, 1) calc(var(--ic-d, 0s) + .5s) both;
+}
+@keyframes ic-trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes ic-accent { from { --ic-s: 0; --ic-o: 0; } to { --ic-s: 1; --ic-o: 1; } }
+@keyframes ic-saut { 0% { transform: none; } 35% { transform: translateY(-3px) rotate(-9deg); } 65% { transform: translateY(0) rotate(5deg); } 100% { transform: none; } }
+.btn:hover > .ic:not(.fl):not(.ic-pret), .btn:focus-visible > .ic:not(.fl):not(.ic-pret),
+.c-coupures a:hover .ic-news:not(.ic-pret), .b-news article:hover .ic-news:not(.ic-pret), .meta span:hover .ic:not(.ic-pret),
+.ft-adr a:hover .ic:not(.ic-pret), .ft-soc a:hover .ic:not(.ic-pret), .lang:hover .ic:not(.ic-pret) { animation: ic-saut .6s cubic-bezier(.3, .7, .3, 1); }
+.reduce .ic { animation: none !important; }

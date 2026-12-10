@@ -145,17 +145,20 @@
       ${etoileP(452, 150, 14, K.or, 10)}
     </svg>`,
 
-    /* Accompagnement : un escalier de marches arrondies vers une porte ouverte */
+    /* Accompagnement : une femme, son CV à côté d'elle, un escalier de marches arrondies qui mène à une porte ouverte.
+       Rien ne se chevauche : la femme dans son arche à gauche, le CV entre elle et l'escalier, la porte posée sur la dernière marche. */
     accompagnement: () => `<svg viewBox="0 0 480 360">
-      <path ${part(0, K.sable)} d="M0 360V250A110 110 0 0 1 220 250V360Z"/>
-      ${[0, 1, 2, 3].map(i => `<rect ${part(1 + i * .6, [K.t2, K.or3, K.p1, K.t2][i])} x="${226 + i * 52}" y="${300 - i * 46}" width="52" height="${60 + i * 46}"/><path ${part(1.3 + i * .6, [K.terra, K.or, K.prune, K.terra][i])} d="M${226 + i * 52} ${300 - i * 46}A26 26 0 0 1 ${278 + i * 52} ${300 - i * 46}Z"/>`).join('')}
-      <path ${part(4, K.prune)} d="M392 160V92A40 40 0 0 1 472 92V160Z"/>
-      <path ${part(5, K.or3)} d="M404 160V96A28 28 0 0 1 460 96V160Z"/>
-      ${etoileP(432, 38, 18, K.or, 6)}
-      ${femme(128, 150, 1.15, { peau: PEAU[2], haut: K.prune, cheveux: 'chignon', col: K.t2 }, 7)}
-      <g class="p" style="--d:8"><g transform="rotate(-8 168 264)"><rect fill="${K.or}" x="146" y="236" width="44" height="56" rx="6"/>
-      <rect fill="${K.papier}" x="154" y="246" width="28" height="5" rx="2.5"/><rect fill="${K.papier}" x="154" y="258" width="20" height="5" rx="2.5"/></g></g>
-      <g class="flotte"><path ${part(9, 'none')} d="M70 120C120 40 260 40 330 110" stroke="${K.terra}" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round"/></g>
+      <path ${part(0, K.sable)} d="M18 330V226A100 100 0 0 1 218 226V330Z"/>
+      ${[0, 1, 2].map(i => `<rect ${part(1 + i * .6, [K.t2, K.or3, K.p1][i])} x="${248 + i * 54}" y="${282 - i * 42}" width="54" height="${48 + i * 42}"/><path ${part(1.3 + i * .6, [K.terra, K.or, K.prune][i])} d="M${248 + i * 54} ${282 - i * 42}A27 27 0 0 1 ${302 + i * 54} ${282 - i * 42}Z"/>`).join('')}
+      <rect ${part(2.8, K.t2)} x="410" y="156" width="54" height="174"/>
+      <path ${part(4, K.prune)} d="M414 156V96A23 23 0 0 1 460 96V156Z"/>
+      <path ${part(4.6, K.or3)} d="M422 156V100A15 15 0 0 1 452 100V156Z"/>
+      ${etoileP(437, 42, 15, K.or, 6)}
+      ${femme(118, 220, 1.1, { peau: PEAU[2], haut: K.prune, cheveux: 'chignon', col: K.t2 }, 7)}
+      <g class="p" style="--d:8"><g transform="rotate(-6 196 282)"><rect fill="${K.or}" x="176" y="254" width="40" height="54" rx="6"/>
+      <rect fill="${K.papier}" x="184" y="264" width="24" height="5" rx="2.5"/><rect fill="${K.papier}" x="184" y="276" width="17" height="5" rx="2.5"/><rect fill="${K.papier}" x="184" y="288" width="21" height="5" rx="2.5"/></g></g>
+      <rect ${part(9, K.p9)} x="0" y="330" width="480" height="10" rx="5"/>
+      <g class="flotte"><path ${part(9.5, 'none')} d="M150 196C190 104 300 58 404 84" stroke="${K.terra}" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round"/></g>
     </svg>`,
 
     /* Formations, mentorat, réseautage : trois femmes reliées autour d'un savoir commun */
@@ -182,16 +185,33 @@
       <rect ${part(5, K.p9)} x="20" y="468" width="360" height="12" rx="6"/>
     </svg>`,
 
-    /* Soutenir : deux mains, un cœur fait d'un carré et de deux cercles */
-    soutien: () => `<svg viewBox="0 0 480 360">
-      <circle ${part(0, K.sable)} cx="240" cy="190" r="150"/>
-      <g class="flotte"><g class="p" style="--d:2"><rect fill="${K.terra}" x="194" y="108" width="92" height="92" transform="rotate(45 240 154)"/>
-      <circle fill="${K.terra}" cx="207.5" cy="121.5" r="46"/><circle fill="${K.terra}" cx="272.5" cy="121.5" r="46"/></g>
-      <circle ${part(3, K.t2)} cx="214" cy="112" r="10"/></g>
-      <g class="p" style="--d:1"><g transform="rotate(-14 145 260)"><rect fill="${PEAU[1]}" x="40" y="234" width="210" height="52" rx="26"/><rect fill="${K.prune}" x="20" y="276" width="96" height="60" rx="10"/></g></g>
-      <g class="p" style="--d:1.5"><g transform="rotate(14 335 260)"><rect fill="${PEAU[2]}" x="230" y="234" width="210" height="52" rx="26"/><rect fill="${K.or}" x="364" y="276" width="96" height="60" rx="10"/></g></g>
-      ${etoileP(96, 92, 16, K.or, 4)}${etoileP(392, 86, 12, K.prune, 4)}${etoileP(408, 176, 8, K.terra, 5)}
-    </svg>`,
+    /* Soutenir : deux mains se tapent dans la main (manches longues, seules les mains sont nues), un éclat au contact, un cœur au-dessus.
+       Les mains arrivent des côtés et se frappent quand l'illustration entre à l'écran, puis encore au survol (geometrie.css). */
+    soutien: () => {
+      /* Une main ouverte, doigts serrés vers le haut, pouce écarté vers l'extérieur ; le côté +x touche l'autre main ; origine = poignet */
+      const doigts = [[-26, -110], [-13, -132], [0, -136], [13, -122]];
+      const main = (peau, manche, poignet) => `
+        <path fill="${manche}" d="M-30 8H30L38 190H-38Z"/><rect fill="${poignet}" x="-32" y="-2" width="64" height="20" rx="10"/>
+        <g fill="${peau}">
+          <rect x="-15" y="-12" width="30" height="18" rx="7"/>
+          <rect x="-26" y="-82" width="52" height="82" rx="16"/>
+          ${doigts.map(([x, y]) => `<rect x="${x}" y="${y}" width="13.5" height="${-y - 56}" rx="6.75"/>`).join('')}
+          <g transform="translate(-19 -32) rotate(-38)"><rect x="-9.5" y="-58" width="19" height="64" rx="9.5"/></g>
+        </g>
+        <g fill="none" stroke="rgba(43,15,36,.17)" stroke-width="2.5" stroke-linecap="round">
+          <path d="M-13 -100V-72"/><path d="M0 -118V-74"/><path d="M13 -112V-72"/><path d="M-12 -34Q-2 -26 8 -32"/>
+        </g>`;
+      return `<svg viewBox="0 0 480 360" style="overflow:hidden">
+      <circle ${part(0, K.sable)} cx="240" cy="204" r="146"/>
+      <g class="tape tape-g"><g transform="translate(177 292) rotate(20)">${main(PEAU[1], K.prune, K.p1)}</g></g>
+      <g class="tape tape-d"><g transform="translate(303 292) rotate(-20) scale(-1 1)">${main(PEAU[3], K.or, K.or3)}</g></g>
+      <g class="tape-eclat">
+        ${[-70, -35, 0, 35, 70].map(a => { const s = Math.sin(a * Math.PI / 180), c = Math.cos(a * Math.PI / 180); return `<path d="M${fx(240 + s * 20)} ${fx(152 - c * 20)}L${fx(240 + s * 44)} ${fx(152 - c * 44)}" stroke="${K.or}" stroke-width="6" stroke-linecap="round"/>`; }).join('')}
+      </g>
+      <g class="tape-coeur"><path fill="${K.terra}" d="M240 50C228 32 200 36 200 58C200 74 220 86 240 100C260 86 280 74 280 58C280 36 252 32 240 50Z"/><circle fill="${K.t2}" cx="218" cy="56" r="5.5"/></g>
+      ${etoileP(92, 120, 16, K.or, 4)}${etoileP(392, 104, 12, K.prune, 4)}${etoileP(410, 196, 8, K.terra, 5)}${etoileP(70, 214, 8, K.prune, 5)}
+    </svg>`;
+    },
 
     /* Grand Moncton : collines, rivière, pont, maisons, la tour */
     paysage: () => `<svg viewBox="0 0 960 300" preserveAspectRatio="xMidYMax slice">
