@@ -307,3 +307,26 @@ main { position: relative; z-index: 1; background: var(--page-bg, var(--papier))
   .b-zoom-txt { grid-template-columns: 1fr; }
   .b-zoom-txt .b-label { grid-column: 1; grid-row: auto; justify-self: start; text-align: left; }
 }
+
+/* ---------- Matières (11 déc. 2026) ---------- */
+/* « Notre conviction » : la lumière d'une fenêtre traverse tout le manifeste (Resource Boy, ~7 %, sous le texte) ;
+   elle glisse un peu avec le défilement, jamais toute seule ; bords adoucis, aucune ligne de coupe */
+.b-manif { overflow-x: clip; }
+.b-manif-sticky { isolation: isolate; }
+@media (min-width: 700px) {
+  .b-manif-sticky::before {
+    content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: calc(50% - 54vw); right: calc(50% - 54vw);
+    background: url(../img/matieres/ombre-fenetre.webp) center / cover no-repeat;
+    opacity: .07; mix-blend-mode: multiply; pointer-events: none;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 84%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 84%, transparent 100%);
+    transform: translate3d(calc((var(--p, 0) - .5) * -6vw), 0, 0);
+  }
+  .reduce .b-manif-sticky::before { transform: none; }
+}
+/* Programmes : l'illustration collée sur la photo est en papier, tenue par un morceau de scotch (grand écran) */
+.b-panel-illu { background-image: url(../img/matieres/papier.jpg); background-size: 640px; background-blend-mode: multiply; }
+.b-panel-scotch { display: none; }
+@media (min-width: 900px) {
+  .b-panel-scotch { display: block; left: calc(50% - 22px); bottom: 22px; translate: -50% 50%; width: clamp(80px, 7vw, 104px); --sc-r: -30deg; }
+  .b-panel:nth-child(even) .b-panel-scotch { --sc-r: -24deg; }
+}

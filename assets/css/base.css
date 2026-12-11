@@ -424,3 +424,25 @@ body { background: var(--page-bg, var(--papier)); transition: background-color 1
 .c-coupures a:hover .ic-news:not(.ic-pret), .b-news article:hover .ic-news:not(.ic-pret), .meta span:hover .ic:not(.ic-pret),
 .ft-adr a:hover .ic:not(.ic-pret), .ft-soc a:hover .ic:not(.ic-pret), .lang:hover .ic:not(.ic-pret) { animation: ic-saut .6s cubic-bezier(.3, .7, .3, 1); }
 .reduce .ic { animation: none !important; }
+
+/* ---------- Matières (11 déc. 2026) ----------
+   Scotch : « clear-01 » (Envato Elements, via la charte Aequus). Papier : « Vintage paper texture »
+   (Wikimedia Commons, pinkorchid_too, CC BY 2.0). Ombres : « Shadow Overlays » (Resource Boy).
+   Règles de la charte : un seul morceau de scotch par carte, incliné de 20 à 35°, jamais sur un texte ;
+   le papier se pose en produit (multiply), très léger ; les ombres passent sous le contenu, vers 12 %. */
+.scotch {
+  position: absolute; z-index: 3; display: block; width: clamp(92px, 8.5vw, 136px); aspect-ratio: 420 / 124;
+  background: url(../img/matieres/scotch-1.webp) center / 100% 100% no-repeat;
+  rotate: var(--sc-r, -28deg); opacity: .94; pointer-events: none;
+  filter: drop-shadow(0 2px 3px rgba(42, 28, 37, .22));
+}
+.scotch--2 { background-image: url(../img/matieres/scotch-2.webp); }
+.scotch--3 { background-image: url(../img/matieres/scotch-3.webp); }
+/* La fiche 211 : du vrai papier sous les lignes, un morceau de scotch dans le coin */
+.urgence {
+  background-color: #FFFDF9;
+  background-image: repeating-linear-gradient(180deg, transparent 0 31px, rgba(43, 15, 36, .065) 31px 32px), url(../img/matieres/papier.jpg);
+  background-position: 0 14px, 0 0; background-size: 100% 100%, 640px; background-repeat: no-repeat, repeat;
+  background-blend-mode: normal, multiply;
+}
+.urgence > .scotch { top: -8px; left: -22px; width: clamp(88px, 8vw, 118px); --sc-r: -30deg; }

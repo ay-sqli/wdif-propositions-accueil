@@ -14,7 +14,6 @@ main { position: relative; z-index: 1; background: var(--page-bg, var(--papier))
   font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
   transform: rotate(-2.5deg); box-shadow: 0 6px 14px rgba(42,28,37,.1);
 }
-.c-ruban-adhesif { position: absolute; width: 92px; height: 28px; background: rgba(238, 227, 211, .82); box-shadow: 0 2px 6px rgba(42,28,37,.08); z-index: 3; }
 
 /* ---------- 1. Héros en mosaïque ---------- */
 .c-hero { position: relative; min-height: calc(100svh - var(--hd-h)); display: grid; place-items: center; padding: 60px 0 90px; overflow: clip; }
@@ -38,13 +37,20 @@ main { position: relative; z-index: 1; background: var(--page-bg, var(--papier))
 .c-p1 { --dx: -260; --dy: -110; --r: -6; left: 3.5%; top: 9%; width: clamp(110px, 14vw, 230px); aspect-ratio: 3 / 4; }
 .c-p1 > div { border-radius: 999px 999px 10px 10px; }
 .c-p2 { --dx: 240; --dy: -150; --r: 7; right: 5%; top: 7%; width: clamp(100px, 12vw, 200px); aspect-ratio: 1; }
-.c-p2 > div { border-radius: 50%; }
+/* c-p2 : une photo déchirée à la main (papier déchiré Envato via UX-reels : la forme sert de masque, le bord fibreux se pose dessus) */
+.c-p2 { filter: drop-shadow(0 14px 20px rgba(42,28,37,.18)); }
+.c-p2 > div { position: relative; box-shadow: none; -webkit-mask: url(../img/matieres/dechire-rond.webp) center / 100% 100% no-repeat; mask: url(../img/matieres/dechire-rond.webp) center / 100% 100% no-repeat; }
+.c-p2 > div::after { content: ""; position: absolute; inset: 0; background: url(../img/matieres/dechire-rond-bord.webp) center / 100% 100% no-repeat; }
 .c-p3 { --dx: -220; --dy: 170; --r: 5; left: 9%; bottom: 7%; width: clamp(90px, 10vw, 170px); aspect-ratio: 9 / 14; }
 .c-p3 > div { border-radius: 999px; }
 .c-p4 { --dx: 280; --dy: 150; --r: -4; right: 7%; bottom: 8%; width: clamp(130px, 16vw, 260px); aspect-ratio: 4 / 3; }
 .c-p4 > div { border-radius: 6px; }
-.c-p4 .c-ruban-adhesif { left: 50%; top: -12px; transform: translateX(-50%) rotate(-4deg); }
-.c-p1 .c-ruban-adhesif { right: -20px; bottom: 30px; transform: rotate(-38deg); width: 70px; }
+/* Le vrai scotch sur les photos du héros : posé après la photo, un morceau par photo, dans un coin */
+.c-piece > .scotch { width: clamp(60px, 6.4vw, 112px); }
+.js .c-piece > .scotch { opacity: 0; transition: opacity .4s var(--ease-out) calc(1150ms + var(--i, 0) * 110ms); }
+.ready .c-hero .c-piece > .scotch { opacity: .94; }
+.c-p1 > .scotch { right: -8%; bottom: 7%; --sc-r: -32deg; }
+.c-p4 > .scotch { right: -7%; top: -5%; --sc-r: 27deg; }
 .c-p5 { --dx: -90; --dy: -230; --r: 12; left: 25%; top: 5%; width: clamp(60px, 6vw, 100px); aspect-ratio: 2 / 1; }
 .c-p5 > div { background: var(--terracotta); border-radius: 999px 999px 0 0; box-shadow: none; }
 .c-p6 { --dx: 140; --dy: 220; --r: 0; right: 27%; bottom: 9%; width: clamp(40px, 4vw, 66px); aspect-ratio: 1; }
@@ -122,7 +128,6 @@ main { position: relative; z-index: 1; background: var(--page-bg, var(--papier))
 .c-feuille:nth-child(2) .c-feuille-img > div { border-radius: 50%; aspect-ratio: 1; }
 .c-feuille:nth-child(3) .c-feuille-img > div { border-radius: 999px; aspect-ratio: 3 / 4; width: 80%; margin: 0 auto; }
 .c-feuille:nth-child(4) .c-feuille-img > div { border-radius: 8px; aspect-ratio: 4 / 3; }
-.c-feuille .c-ruban-adhesif { top: -12px; left: 18%; transform: rotate(-6deg); }
 @media (max-width: 900px) {
   .c-feuille { grid-template-columns: 1fr; position: relative; top: 0; min-height: 0; }
   .c-feuille-img { order: -1; width: min(70%, 300px); }
@@ -179,7 +184,6 @@ main { position: relative; z-index: 1; background: var(--page-bg, var(--papier))
 .c-decoupe .btn { align-self: flex-start; margin-top: auto; }
 .c-decoupe .note { font-size: 13.5px; color: rgba(251,247,241,.82); }
 .c-urgence { margin-top: clamp(50px, 6vw, 90px); transform: rotate(-.6deg); position: relative; }
-.c-urgence .c-ruban-adhesif { top: -14px; left: 40px; transform: rotate(-5deg); }
 @media (max-width: 900px) { .c-decoupes { grid-template-columns: 1fr; } }
 
 /* ---------- 8. Pied de page au bord déchiré ---------- */
@@ -279,3 +283,23 @@ main { overflow-x: clip; }
 .c-fil-punaise .reflet { fill: rgba(255, 255, 255, .6); }
 .c-ancre { position: absolute; top: 19px; left: 50%; width: 0; height: 0; pointer-events: none; }
 .a-un-fil .c-note::before { content: none; }
+
+/* ---------- Matières (11 déc. 2026) ---------- */
+/* Les fiches, les feuilles et les découpes : du vrai papier en produit, très léger */
+.c-note:nth-child(n), .c-feuille:nth-child(n), .c-decoupe:nth-child(n), .c-fiche:nth-child(n) {
+  background-image: url(../img/matieres/papier.jpg); background-size: 640px; background-blend-mode: multiply;
+}
+/* Le tableau de l'agenda : l'ombre d'une palme couvre toute la section (Resource Boy, ~7 %, sous le contenu) ;
+   bords de l'image adoucis et fondu en haut et en bas : aucune ligne de coupe */
+@media (min-width: 700px) {
+  .c-agenda::before {
+    content: ""; position: absolute; z-index: 0; inset: 0;
+    background: url(../img/matieres/ombre-palme.webp) right top / cover no-repeat;
+    opacity: .07; mix-blend-mode: multiply; pointer-events: none;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 84%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 84%, transparent 100%);
+  }
+}
+/* Les photos des programmes : un morceau de scotch sur l'épaule droite de l'arche (le badge occupe la gauche) */
+.c-feuille-img > .scotch { width: clamp(84px, 7.6vw, 116px); }
+.c-feuille:nth-child(1) .c-feuille-img > .scotch { right: 1%; top: 8%; --sc-r: 27deg; }
+.c-feuille:nth-child(3) .c-feuille-img > .scotch { right: 8%; top: 6%; --sc-r: 24deg; }

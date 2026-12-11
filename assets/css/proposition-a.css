@@ -282,3 +282,16 @@ main { position: relative; z-index: 1; background: var(--page-bg, var(--papier))
 .a-soutien-media { isolation: isolate; }
 .a-soutien-geo { position: absolute; z-index: 2; left: -12%; bottom: -8%; width: 44%; pointer-events: none; }
 @media (max-width: 900px) { .a-soutien-geo { left: auto; right: -4%; width: 34%; } }
+
+/* ---------- Matières (11 déc. 2026) ---------- */
+/* « Soutenir » : l'ombre de branches couvre toute la section (Resource Boy, ~7 %, sous le contenu) ;
+   bords de l'image adoucis et fondu en haut et en bas : aucune ligne de coupe */
+.a-soutien { position: relative; isolation: isolate; }
+@media (min-width: 700px) {
+  .a-soutien::before {
+    content: ""; position: absolute; z-index: -1; inset: 0;
+    background: url(../img/matieres/ombre-branches.webp) right top / cover no-repeat;
+    opacity: .07; mix-blend-mode: multiply; pointer-events: none;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 84%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 84%, transparent 100%);
+  }
+}
