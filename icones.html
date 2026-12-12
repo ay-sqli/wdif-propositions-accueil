@@ -3,8 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WDIF · Base d'icônes</title>
+<title>WDIF · Charte : logo, icônes, formes et illustrations</title>
 <meta name="robots" content="noindex">
+<link rel="icon" href="assets/logo/wdif-logo-rond.svg" type="image/svg+xml">
+<link rel="icon" href="assets/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=Nunito+Sans:ital,opsz,wght@0,6..12,400..800;1,6..12,400..800&display=swap" rel="stylesheet">
@@ -42,6 +45,26 @@
   @media (max-width: 900px) { .illus { grid-template-columns: 1fr; } .illus li.large { grid-column: auto; } .formes { --cols: 4; } .frise { --cols: 8; } }
   pre { margin: 0; padding: 22px 24px; background: var(--prune-900); color: var(--papier); border-radius: 18px; overflow-x: auto; font: 14px/1.6 ui-monospace, Consolas, monospace; }
   @media (max-width: 900px) { .regles { grid-template-columns: 1fr; } }
+  /* Logo */
+  .logos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .logos figure { margin: 0; border-radius: 18px; padding: 34px 28px 22px; display: grid; gap: 24px; align-content: space-between; min-height: 250px; }
+  .logos figure.l2 { grid-column: span 2; }
+  .logos .clair { background: var(--papier); border: 1px solid var(--ligne); }
+  .logos .sable { background: var(--sable); }
+  .logos .prune { background: #4F1D38; color: var(--papier); }
+  .logos figcaption { font-size: 13px; font-weight: 700; color: var(--gris); }
+  .logos .prune figcaption { color: var(--or-300); }
+  .logos figcaption code { font: 600 12.5px/1.3 ui-monospace, Consolas, monospace; }
+  .logos .seul { display: grid; place-items: center; }
+  .logo--grand { gap: 18px; margin: 0; }
+  .logo--grand .logo-embleme { width: 92px; height: 92px; }
+  .logo--grand b { font-size: 38px; }
+  .logo--grand small { font-size: 13.5px; margin-top: 8px; }
+  .prune .logo, .prune .logo small { color: var(--papier); }
+  .prune .logo b i { color: var(--or-300); }
+  .logo-tailles { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 18px 26px; }
+  .logo-tailles span { display: grid; gap: 8px; justify-items: center; white-space: nowrap; font-size: 12px; font-weight: 700; color: var(--gris); }
+  @media (max-width: 900px) { .logos { grid-template-columns: 1fr; } .logos figure.l2 { grid-column: auto; } .logo--grand b { font-size: 28px; } .logo--grand .logo-embleme { width: 70px; height: 70px; } }
 </style>
 </head>
 <body>
@@ -110,9 +133,32 @@
 </svg>
 <!-- icones:fin -->
 <main class="doc container" id="contenu">
-  <span class="eyebrow">Women Deserve It Foundation · Charte</span>
-  <h1 class="display">Icônes, formes et <em>illustrations</em></h1>
-  <p class="lede">37 icônes dessinées pour WDIF, version 1 du 10 décembre 2026. Elles reprennent la charte du site : trait souple, angles arrondis et un seul accent, souvent un demi-disque qui rappelle l'arche des photos. Fichier source : <code>assets/icones/wdif-icones.svg</code>.</p>
+  <p class="logo logo--doc"><img class="logo-embleme" src="assets/logo/wdif-logo-rond.svg" alt="" width="48" height="48"><span class="logo-nom"><b>Women Deserve <i>It</i></b><small>Foundation</small></span></p>
+  <span class="eyebrow">Charte graphique · 12 décembre 2026</span>
+  <h1 class="display">Logo, icônes, formes et <em>illustrations</em></h1>
+  <p class="lede">Le logo de WDIF et les éléments graphiques du site. Les 37 icônes ont été dessinées pour WDIF, version 1 du 10 décembre 2026. Elles reprennent la charte du site : trait souple, angles arrondis et un seul accent, souvent un demi-disque qui rappelle l'arche des photos. Fichier source : <code>assets/icones/wdif-icones.svg</code>.</p>
+
+  <h2 id="logo">Le logo</h2>
+  <p>Le logo de WDIF est le médaillon de son site actuel : une femme couronnée, le poing levé, dans un cercle or sur fond prune. Nous l'avons repris de wdifondation.org le 12 décembre 2026 et redessiné en vectoriel pour qu'il reste net à toutes les tailles. Sur le site, il se place toujours à gauche du nom de l'association.</p>
+  <div class="logos">
+    <figure class="clair l2"><span class="logo logo--grand"><img class="logo-embleme" src="assets/logo/wdif-logo-rond.svg" alt="" width="92" height="92"><span class="logo-nom"><b>Women Deserve <i>It</i></b><small>Foundation</small></span></span><figcaption>Sur fond clair : le médaillon, puis le nom. C'est la version de l'en-tête.</figcaption></figure>
+    <figure class="prune"><span class="seul"><img src="assets/logo/wdif-embleme.svg" alt="" width="150" height="150"></span><figcaption>Sur fond prune : l'emblème or seul, sans disque. <code>wdif-embleme.svg</code></figcaption></figure>
+    <figure class="prune l2"><span class="logo logo--grand"><img class="logo-embleme" src="assets/logo/wdif-embleme.svg" alt="" width="92" height="92"><span class="logo-nom"><b>Women Deserve <i>It</i></b><small>Foundation</small></span></span><figcaption>Sur fond prune, avec le nom en clair. C'est la version des pieds de page sombres.</figcaption></figure>
+    <figure class="sable"><span class="seul"><img src="assets/logo/wdif-embleme-prune.svg" alt="" width="150" height="150"></span><figcaption>En une seule couleur, pour une impression en prune. <code>wdif-embleme-prune.svg</code></figcaption></figure>
+    <figure class="clair"><span class="seul"><img src="assets/logo/wdif-logo-rond.svg" alt="" width="150" height="150"></span><figcaption>Le médaillon seul : icône d'onglet, photo de profil des réseaux. <code>wdif-logo-rond.svg</code></figcaption></figure>
+    <figure class="clair l2"><span class="logo-tailles"><span><img src="assets/logo/wdif-logo-rond.svg" alt="" width="32" height="32">32 px</span><span><img src="assets/logo/wdif-logo-rond.svg" alt="" width="38" height="38">38 px</span><span><img src="assets/logo/wdif-logo-rond.svg" alt="" width="40" height="40">40 px</span><span><img src="assets/logo/wdif-logo-rond.svg" alt="" width="48" height="48">48 px</span><span><img src="assets/logo/wdif-logo-rond.svg" alt="" width="88" height="88">88 px</span></span><figcaption>Les tailles du site : 48 px dans l'en-tête, 40 px quand il se réduit au défilement, 38 px sur téléphone (34 px sous 400 px de large), 88 px dans le pied de page. 32 px au minimum.</figcaption></figure>
+  </div>
+  <ul class="regles" role="list">
+    <li><b>Toujours avec le nom</b><p>Le médaillon précède « Women Deserve It Foundation ». Le nom reste du texte, pour être lu par les lecteurs d'écran et traduit dans la version anglaise ; le médaillon, lui, n'a pas de texte alternatif. Seule exception : sur un écran de moins de 360 px de large, le médaillon reste seul dans l'en-tête, et le lien garde le nom pour les lecteurs d'écran.</p></li>
+    <li><b>Les couleurs du logo</b><p>Or <code>#D9AA63</code> et prune <code>#4F1D38</code>, relevés dans le fichier du site. Le logo garde ses couleurs, même là où l'or et le prune du site sont un peu différents.</p></li>
+    <li><b>De l'air autour</b><p>Autour du médaillon, laisser vide au moins un quart de son diamètre. Ne pas le déformer, ne pas le recolorer dans d'autres teintes, ne pas lui ajouter d'ombre ni de contour.</p></li>
+    <li><b>Fichier d'origine</b><p>Le fichier du site coupe les lettres « WDIF » sous le cercle : nous n'avons gardé que le cercle. Si WDIF a le fichier d'origine de son logo, en vectoriel, il remplacera notre tracé.</p></li>
+    <li><b>Fichiers</b><p><code>assets/logo/</code> : <code>wdif-logo-rond.svg</code>, <code>wdif-embleme.svg</code>, <code>wdif-embleme-prune.svg</code>, <code>wdif-logo-rond-512.png</code>, <code>favicon-32.png</code>, <code>apple-touch-icon.png</code>.</p></li>
+    <li><b>Icône d'onglet</b><p>Toutes les pages utilisent le médaillon comme icône d'onglet et d'écran d'accueil du téléphone, ce que l'audit demandait (constat H6).</p></li>
+  </ul>
+
+  <h2>Icônes</h2>
+
 
   <ul class="regles" role="list">
     <li><b>Grille et trait</b><p>Grille de 24 × 24, trait de 1,6 px, extrémités et angles arrondis. Au-delà de 32 px, trait de 1,4 px.</p></li>
@@ -213,7 +259,7 @@
   <a href="accueil-b.html">B<span class="pb-nom"> · Récit</span></a>
   <a href="accueil-c.html">C<span class="pb-nom"> · Atelier</span></a>
   <a class="pb-choisir" href="index.html#choix">Choisir</a>
-  <a href="icones.html" aria-current="page">Icônes</a>
+  <a href="icones.html" aria-current="page">Charte</a>
 </nav>
 </body>
 </html>

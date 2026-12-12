@@ -168,7 +168,12 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
   transition: height .5s var(--ease-out);
 }
 .site-header.is-scrolled .hd-inner { height: 68px; }
-.logo { display: inline-flex; flex-direction: column; text-decoration: none; line-height: 1; margin-right: auto; color: var(--prune); }
+/* Logo : le médaillon de WDIF (emblème or dans un disque prune, repris de wdifondation.org) à côté du nom */
+.logo { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; line-height: 1; margin-right: auto; color: var(--prune); }
+.logo-embleme { display: block; flex: none; width: 48px; height: 48px; transition: width .5s var(--ease-out), height .5s var(--ease-out); }
+.site-header.is-scrolled .logo-embleme { width: 40px; height: 40px; }
+.logo-nom { display: inline-flex; flex-direction: column; }
+.logo--doc { display: flex; width: max-content; margin: 0 0 clamp(28px, 4vw, 48px); }
 .logo b {
   font-family: var(--f-titre); font-weight: 500; font-size: 21px; letter-spacing: -0.01em;
   font-variation-settings: "SOFT" 60;
@@ -225,6 +230,18 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
   .burger { padding: 0 12px; }
   .burger .bl { display: none; }
   .logo b { font-size: 18px; }
+  .logo { gap: 9px; }
+  .logo-embleme, .site-header.is-scrolled .logo-embleme { width: 38px; height: 38px; }
+}
+@media (max-width: 400px) {
+  .hd-inner { gap: 12px; }
+  .logo { gap: 8px; }
+  .logo-embleme, .site-header.is-scrolled .logo-embleme { width: 34px; height: 34px; }
+}
+/* Sous 360 px, le nom ne tient plus à côté du bouton de don : le médaillon reste seul (le lien garde le nom en aria-label) */
+@media (max-width: 359px) {
+  .logo-nom { display: none; }
+  .logo-embleme, .site-header.is-scrolled .logo-embleme { width: 40px; height: 40px; }
 }
 
 /* ---------- Bandeau 211 ---------- */
@@ -242,6 +259,7 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 /* ---------- Pied de page (base) ---------- */
 .site-footer { padding: clamp(64px, 8vw, 120px) 0 40px; }
 .ft-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; }
+.ft-embleme { display: block; width: 88px; height: 88px; margin-bottom: 20px; }
 .ft-grid h2 { font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 14px; }
 .ft-grid ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .ft-grid a { text-decoration: none; }
