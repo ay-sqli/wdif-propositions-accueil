@@ -22,10 +22,11 @@
   .choix-tete .lede { max-width: 32em; }
   .props { list-style: none; padding: 0; margin: clamp(56px, 7vw, 110px) 0 0; display: grid; gap: clamp(64px, 8vw, 130px); }
   .prop { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 4vw, 72px); align-items: center; }
-  .prop:nth-child(2) .prop-img { order: 2; }
+  .prop:nth-child(even) .prop-img { order: 2; }
   .prop-img { position: relative; display: block; border-radius: 28px; overflow: hidden; box-shadow: 0 30px 70px rgba(42, 28, 37, .14); aspect-ratio: 16 / 10; background: var(--sable); }
   .prop-img img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 1.2s var(--ease-out); }
   .prop:hover .prop-img img { transform: scale(1.03); }
+  .prop-neuf { display: inline-block; margin-left: 10px; padding: 4px 10px; border-radius: 999px; background: var(--or-300); color: var(--prune-900); font: 800 11px/1.2 var(--f-texte); letter-spacing: .1em; text-transform: uppercase; vertical-align: .3em; }
   .prop-lettre { font-family: var(--f-titre); font-style: italic; font-size: 22px; color: var(--terracotta-700); font-variation-settings: "SOFT" 100, "WONK" 1; }
   .prop h2 { font-family: var(--f-titre); font-weight: 360; font-size: clamp(40px, 4.6vw, 76px); line-height: .98; letter-spacing: -0.03em; color: var(--prune); margin: 6px 0 16px; }
   .prop h2 em { font-style: italic; color: var(--terracotta); font-variation-settings: "SOFT" 100, "WONK" 1; }
@@ -62,7 +63,7 @@
   .cf legend + * { clear: both; }
   .cf legend .no { display: inline-block; min-width: 46px; font-style: italic; font-size: .7em; color: var(--terracotta-700); font-variation-settings: "SOFT" 100, "WONK" 1; }
   .cf-aide { color: var(--gris); font-size: 15.5px; max-width: 40em; margin-bottom: 16px; }
-  .cf-cartes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 22px; }
+  .cf-cartes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 22px; }
   .cf-carte { position: relative; display: grid; gap: 4px; align-content: start; padding: 10px 10px 16px; border-radius: 20px; background: var(--blanc); border: 2px solid var(--ligne); cursor: pointer; transition: border-color .3s, transform .5s var(--ease-back), box-shadow .3s; }
   .cf-carte:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(42,28,37,.1); }
   .cf-carte input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
@@ -108,7 +109,7 @@
   .note-ia { margin-top: 56px; font-size: 14px; color: var(--gris); max-width: 52em; }
   @media (max-width: 900px) {
     .choix-tete, .prop, .trancher { grid-template-columns: 1fr; }
-    .prop:nth-child(2) .prop-img { order: 0; }
+    .prop:nth-child(even) .prop-img { order: 0; }
     .commun ul { grid-template-columns: 1fr; }
   }
 </style>
@@ -208,6 +209,23 @@
         <div class="choisir"><a class="btn" href="accueil-a.html">Voir la proposition A<svg class="ic fl" aria-hidden="true"><use href="#i-fleche"/></svg></a><a class="btn btn--ghost" href="#choix" data-choisir="A"><svg class="ic" aria-hidden="true"><use href="#i-coeur"/></svg>Je choisis A</a></div>
       </div>
     </li>
+    <li class="prop prop--nouvelle">
+      <a class="prop-img" href="accueil-a-plus.html" aria-label="Voir la proposition A+, Seuil en mouvement"><img src="assets/img/apercus/accueil-a-plus.jpg" alt="" width="1440" height="900" loading="lazy"></a>
+      <div>
+        <span class="prop-lettre">Proposition A+ <span class="prop-neuf">Nouvelle · 18 décembre 2026</span></span>
+        <h2>Seuil, <em>en mouvement</em></h2>
+        <p class="idee">Votre retour du 17 décembre : la présentation de A, avec le dynamisme de B et C. La mise en page, les sections et les textes de A ne changent pas ; seuls des mouvements s'ajoutent.</p>
+        <h3>Ce qui s'ajoute à A</h3>
+        <ul class="gestes" role="list">
+          <li><svg class="ic" aria-hidden="true"><use href="#i-atelier"/></svg><span>Un collage de photos et de formes se pose autour du titre, puis s'écarte au défilement (repris de C).</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-bulles"/></svg><span>Quand l'arche s'est ouverte, le texte posé sur la photo s'allume mot à mot (repris de B).</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-eclat"/></svg><span>Deux rubans de mots glissent en sens inverse avant les programmes (repris de C) ; les formes des preuves tournent.</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-programmes"/></svg><span>Dans la liste des programmes, la photo de chaque ligne monte en arche quand la ligne arrive à l'écran, aussi sur téléphone.</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-horloge"/></svg><span>Comme les trois autres : tout suit le défilement, rien ne bouge seul.</span></li>
+        </ul>
+        <div class="choisir"><a class="btn" href="accueil-a-plus.html">Voir la proposition A+<svg class="ic fl" aria-hidden="true"><use href="#i-fleche"/></svg></a><a class="btn btn--ghost" href="#choix" data-choisir="A+"><svg class="ic" aria-hidden="true"><use href="#i-coeur"/></svg>Je choisis A+</a></div>
+      </div>
+    </li>
     <li class="prop">
       <a class="prop-img" href="accueil-b.html" aria-label="Voir la proposition B, Récit"><img src="assets/img/apercus/accueil-b.jpg" alt="" width="1440" height="900" loading="lazy"></a>
       <div>
@@ -265,7 +283,7 @@
       <div>
         <p class="lede">Regardez les trois propositions, sur ordinateur et sur téléphone, puis répondez ici en quelques minutes.</p>
         <ol class="cf-etapes" role="list">
-          <li>Ouvrir A, B et C (la barre en bas de l'écran passe de l'une à l'autre).</li>
+          <li>Ouvrir A, A+, B et C (la barre en bas de l'écran passe de l'une à l'autre).</li>
           <li>Répondre aux questions ci-dessous : seule la première est obligatoire.</li>
           <li>Copier votre réponse et nous l'envoyer par courriel.</li>
         </ol>
@@ -278,6 +296,7 @@
           <legend><span class="no">01</span>Quelle proposition garder ?</legend>
           <div class="cf-cartes">
             <label class="cf-carte"><input type="radio" name="proposition" value="A · Seuil"><img src="assets/img/apercus/accueil-a.jpg" alt="" width="1200" height="750" loading="lazy"><span class="coche" aria-hidden="true"></span> <span class="l">Proposition A</span> <b>Seuil</b> <small>Calme et éditoriale, une porte qui s'ouvre</small></label>
+            <label class="cf-carte"><input type="radio" name="proposition" value="A+ · Seuil en mouvement"><img src="assets/img/apercus/accueil-a-plus.jpg" alt="" width="1200" height="750" loading="lazy"><span class="coche" aria-hidden="true"></span> <span class="l">Proposition A+</span> <b>Seuil en mouvement</b> <small>La présentation de A, le dynamisme de B et C</small></label>
             <label class="cf-carte"><input type="radio" name="proposition" value="B · Récit"><img src="assets/img/apercus/accueil-b.jpg" alt="" width="1200" height="750" loading="lazy"><span class="coche" aria-hidden="true"></span> <span class="l">Proposition B</span> <b>Récit</b> <small>Narrative, une histoire qui se déroule</small></label>
             <label class="cf-carte"><input type="radio" name="proposition" value="C · Atelier"><img src="assets/img/apercus/accueil-c.jpg" alt="" width="1200" height="750" loading="lazy"><span class="coche" aria-hidden="true"></span> <span class="l">Proposition C</span> <b>Atelier</b> <small>Chaleureuse, un collage fait à plusieurs mains</small></label>
             <label class="cf-carte"><input type="radio" name="proposition" value="Un mélange"><span class="cf-mix-geo" data-geo="demi.or.prune quart.terra.sable/90 rond.prune.or3 feuille.prune1.prune/90 eclat.or.prune9 arche.terra.sable2 coins.prune.terra2 pilule.or.prune" style="--cols:4"></span><span class="coche" aria-hidden="true"></span> <span class="l">A, B ou C</span> <b>Un mélange</b> <small>Des éléments de plusieurs propositions</small></label>
@@ -349,6 +368,7 @@
 <nav class="propbar" aria-label="Comparer les propositions">
   <a href="index.html" aria-current="page">Les 3</a>
   <a href="accueil-a.html">A<span class="pb-nom"> · Seuil</span></a>
+  <a href="accueil-a-plus.html">A+<span class="pb-nom"> · en mouvement</span></a>
   <a href="accueil-b.html">B<span class="pb-nom"> · Récit</span></a>
   <a href="accueil-c.html">C<span class="pb-nom"> · Atelier</span></a>
   <a href="icones.html">Charte</a>

@@ -1,0 +1,100 @@
+/* Proposition A+ · « Seuil » en mouvement (18 déc. 2026)
+   Retour du client du 17 décembre : garder la présentation de A, avec le dynamisme de B et C.
+   Chargée après proposition-a.css : la mise en page de A ne change pas, on ajoute seulement du mouvement.
+   - Héros : des pièces de collage autour du titre, qui s'écartent au défilement (repris de C).
+   - Arche : le texte posé sur la photo s'allume mot à mot (repris de B).
+   - Preuves : les petites formes tournent au défilement.
+   - Deux rubans de mots avant les programmes (repris de C).
+   - Programmes : la photo de chaque ligne monte en arche quand la ligne arrive à l'écran
+     (le geste de A, « la photo dans la phrase », repris ligne par ligne ; plus besoin de souris).
+   Comme partout : tout suit le défilement, rien ne bouge seul plus de 5 s, rien sous « réduire les animations ». */
+
+/* ---------- 1. Héros : le collage autour du titre ---------- */
+/* Les pièces sont placées dans les vides du titre, en unités --u (1vw, plafonné à 14,4 px) : le titre est
+   aussi plafonné à 1 440 px de large pour que le collage garde sa place sur tous les écrans d'ordinateur. */
+.a-hero { position: relative; overflow-x: clip; }
+.a-titre { font-size: clamp(38px, 8.1vw, 116.6px); }
+.ap-titre { position: relative; --u: min(1vw, 14.4px); }
+.ap-titre .a-titre { position: relative; z-index: 2; }
+.ap-piece {
+  position: absolute; z-index: 1; pointer-events: none;
+  left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u));
+  transform: translate3d(calc(var(--dx) * var(--p, 0) * 1px), calc(var(--dy) * var(--p, 0) * 1px), 0) rotate(calc(var(--r) * 1deg + var(--p, 0) * var(--r) * 2.4deg));
+}
+.ap-piece > div { width: 100%; height: 100%; overflow: hidden; box-shadow: 0 18px 40px rgba(42, 28, 37, .16); }
+.ap-piece img { width: 100%; height: 100%; object-fit: cover; }
+.js .ap-piece > div { transform: scale(.6) rotate(-8deg); opacity: 0; transition: transform 1.3s var(--ease-back), opacity .8s var(--ease-out); transition-delay: calc(700ms + var(--i, 0) * 110ms); }
+.ready .ap-piece > div { transform: none; opacity: 1; }
+.ap-piece > .scotch { width: calc(6.4 * var(--u)); }
+.js .ap-piece > .scotch { opacity: 0; transition: opacity .4s var(--ease-out) calc(1550ms + var(--i, 0) * 110ms); }
+.ready .ap-piece > .scotch { opacity: .94; }
+
+/* Photos : une arche (comme celle du titre), un rond, une pilule */
+.ap-p1 { --x: 76; --y: -1; --w: 13; --dx: 220; --dy: -150; --r: 5; aspect-ratio: 3 / 4; }
+.ap-p1 > div { border-radius: 999px 999px 10px 10px; }
+.ap-p1 img { object-position: 45% 30%; }
+.ap-p1 > .scotch { left: -22%; bottom: 8%; --sc-r: 28deg; }
+.ap-p2 { --x: 80; --y: 20; --w: 8.5; --dx: 170; --dy: 40; --r: -6; aspect-ratio: 1; }
+.ap-p2 > div { border-radius: 50%; }
+.ap-p2 img { object-position: 46% 30%; }
+.ap-p3 { --x: 57; --y: 25.5; --w: 17; --dx: 110; --dy: 160; --r: -3; aspect-ratio: 16 / 9; }
+.ap-p3 > div { border-radius: 999px; }
+.ap-p3 > .scotch { left: -9%; bottom: -14%; --sc-r: 26deg; }
+/* Formes : une étoile or dans la phrase, après la photo (comme dans B), un demi-disque, un point, une pilule */
+.ap-p4 { --x: 37.5; --y: 9.8; --w: 4.2; --dx: -40; --dy: -190; --r: -14; aspect-ratio: 1; }
+.ap-p4 > div { background: var(--or); clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); box-shadow: none; }
+.ap-p5 { --x: 48; --y: 36.5; --w: 6; --dx: -60; --dy: 110; --r: 0; aspect-ratio: 2 / 1; }
+.ap-p5 > div { background: var(--terracotta); border-radius: 999px 999px 0 0; box-shadow: none; }
+.ap-p6 { --x: 78; --y: 31; --w: 3.2; --dx: 150; --dy: 90; --r: 0; aspect-ratio: 1; }
+.ap-p6 > div { background: var(--or); border-radius: 50%; box-shadow: none; }
+.ap-p7 { --x: 61; --y: 10; --w: 2.8; --dx: 60; --dy: -170; --r: 18; aspect-ratio: 1 / 1.7; }
+.ap-p7 > div { background: var(--prune-100); border-radius: 999px; box-shadow: none; }
+/* Le dessin des lettres de Fraunces change avec la taille (axe optique) : plus larges en petit, le titre passait
+   sur cinq lignes vers 1 000 px et le collage touchait le texte. On fixe le dessin « grand titre » sur ordinateur :
+   le titre garde ses quatre lignes, et le collage sa place, de 900 px aux grands écrans. */
+@media (min-width: 900px) {
+  .ap-titre .a-titre { font-variation-settings: "opsz" 116, "SOFT" 40, "WONK" 0; }
+  .ap-titre .a-titre em { font-variation-settings: "opsz" 116, "SOFT" 100, "WONK" 1; }
+}
+/* Sur téléphone et tablette le titre prend toute la largeur : pas de collage, le reste du mouvement suffit */
+@media (max-width: 899px) { .ap-piece { display: none; } }
+
+/* ---------- 2. L'arche : le texte sur la photo s'allume mot à mot ---------- */
+.a-seuil-txt { opacity: clamp(0, calc((var(--p, 0) - .46) * 6), 1); }
+.a-seuil-lede .wi { opacity: clamp(.16, calc(((var(--p, 0) - .5) * 2.6 * var(--n, 20) - var(--i, 0)) / 3), 1); }
+
+/* ---------- 3. Preuves : les formes tournent au défilement ---------- */
+.a-preuve-geo { rotate: calc((var(--p, .5) - .5) * 240deg); }
+.a-preuve:nth-child(even) .a-preuve-geo { rotate: calc((var(--p, .5) - .5) * -240deg); }
+
+/* ---------- 4. Deux rubans de mots ---------- */
+.ap-rubans { position: relative; overflow: clip; padding: clamp(20px, 3vw, 50px) 0 clamp(40px, 5vw, 80px); }
+.ap-ruban { position: relative; padding: 14px 0; overflow: hidden; background: var(--prune); color: var(--papier); transform: rotate(-2deg); margin: 0 -2vw; }
+/* Les deux rubans s'ouvrent en V : l'écart compense leurs pentes opposées, aucun mot n'est caché */
+.ap-ruban.alt { background: var(--terracotta-700); transform: rotate(1.4deg); margin-top: calc(3.2vw + 12px); }
+.ap-ruban p {
+  white-space: nowrap; font-family: var(--f-titre); font-style: italic; font-weight: 340;
+  font-size: clamp(30px, 4.4vw, 72px); line-height: 1.1; font-variation-settings: "SOFT" 100, "WONK" 1;
+  transform: translate3d(calc(var(--p, 0) * -38%), 0, 0);
+}
+.ap-ruban.alt p { transform: translate3d(calc(-38% + var(--p, 0) * 38%), 0, 0); }
+.ap-ruban .ic { width: .55em; height: .55em; margin: 0 .45em; vertical-align: .08em; color: var(--or-300); --ic-a: var(--or-300); stroke-width: 2; }
+.a-preuves { padding-bottom: clamp(40px, 5vw, 80px); }
+.a-prog { padding-top: clamp(30px, 4vw, 60px); }
+
+/* ---------- 5. Programmes : la photo de chaque ligne monte en arche ---------- */
+/* --p de la ligne : 0 quand elle entre par le bas de l'écran ; l'arche est ouverte vers le milieu */
+.a-ligne { --o: clamp(0, calc((var(--p, 1) - .12) * 3.2), 1); }
+/* Le nom glisse de 34 px vers la gauche en s'ouvrant : rien ne doit dépasser de l'écran pendant ce temps */
+.a-prog { overflow-x: clip; }
+.a-ligne-img {
+  display: block; position: relative; overflow: hidden; aspect-ratio: 4 / 5; border-radius: 999px 999px 10px 10px;
+  clip-path: inset(calc((1 - var(--o)) * 100%) 0 0 round 999px 999px 10px 10px);
+}
+.a-ligne-img img { width: 100%; height: 100%; object-fit: cover; scale: calc(1.25 - var(--o) * .25); }
+.a-ligne .a-nom { translate: calc((1 - var(--o)) * 34px) 0; }
+@media (min-width: 1001px) {
+  .a-ligne { grid-template-columns: clamp(96px, 9vw, 140px) 56px minmax(0, 5fr) minmax(0, 4fr) minmax(0, 2.6fr) 40px; }
+  .a-ligne-img { grid-row: auto; width: 100%; }
+}
+.reduce .a-ligne { --o: 1; }
