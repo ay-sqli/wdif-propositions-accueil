@@ -46,6 +46,8 @@
 
 /* Sept liens ne tiennent pas : sur la charte, le lien « Charte » (la page ouverte) s'efface comme sur les autres pages */
 @media (max-width: 480px) { .propbar a[href="icones.html"] { display: none; } }
+/* Très petits écrans : la barre dépassait de 4 px de chaque côté */
+@media (max-width: 350px) { .propbar a { padding: 0 7px; } }
 
 @media (max-width: 760px) {
   :root { --hd-h: 64px; }

@@ -2,7 +2,7 @@
 
 Maquettes de travail pour la refonte du site de Women Deserve It Foundation (Moncton, N.-B.), préparées par Aequus. Ce n'est pas le site officiel de la fondation.
 
-- `index.html` : présentation des trois propositions et formulaire de choix
+- `index.html` : présentation des quatre propositions et formulaire de choix
 - `accueil-a.html`, `accueil-b.html`, `accueil-c.html` : les propositions A « Seuil », B « Récit » et C « Atelier »
 - `accueil-a-plus.html` : la proposition A+ « Seuil en mouvement » (retour du client du 17 décembre 2026 : la présentation de A avec le dynamisme de B et C) ; ses mouvements sont dans `assets/css/proposition-a-plus.css`
 - `assets/css/telephone.css` : toutes les règles propres au téléphone et à la tablette, chargées en dernier sur chaque page (audit mobile du 22 décembre 2026) ; `assets/js/barre.js` efface la barre de comparaison quand on descend
