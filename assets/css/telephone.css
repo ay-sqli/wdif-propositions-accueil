@@ -48,6 +48,10 @@
 @media (max-width: 480px) { .propbar a[href="icones.html"] { display: none; } }
 /* Très petits écrans : la barre dépassait de 4 px de chaque côté */
 @media (max-width: 350px) { .propbar a { padding: 0 7px; } }
+/* Avec la proposition D, la barre a un lien de plus : les noms s'effacent plus tôt, et les liens se resserrent sur téléphone */
+@media (max-width: 980px) { .propbar .pb-nom, .propbar .pb-note { display: none; } }
+@media (max-width: 420px) { .propbar { gap: 0; } .propbar a { min-width: 40px; padding: 0 9px; } }
+@media (max-width: 350px) { .propbar a { min-width: 36px; padding: 0 6px; } }
 
 @media (max-width: 760px) {
   :root { --hd-h: 64px; }
