@@ -47,18 +47,22 @@
     let xL = p1.x * .4;
     if (etiquette) { const rg = document.createRange(); rg.selectNodeContents(etiquette); xL = rg.getBoundingClientRect().right - s.left + 22; }
     xL = Math.min(xL, p1.x - 50);
-    const marge = large ? Math.min(80, (r1.r - r1.l) * .09) : 26;
+    const marge = large ? Math.min(80, (r1.r - r1.l) * .09) : 11;
     /* Entrée : du bord gauche, à l'horizontale jusqu'au bout de l'étiquette, puis vers la première punaise */
     let d = `M-30 ${f(yE)}C${f(xL * .5)} ${f(yE)} ${f(xL * .8)} ${f(yE)} ${f(xL)} ${f(yE)}C${f(xL + (p1.x - xL) * .55)} ${f(yE)} ${f(p1.x - (p1.x - xL) * .55)} ${f(p1.y - 1)} ${f(p1.x)} ${f(p1.y)}`;
     /* À travers la première carte : vers la droite au ras du titre, puis vers le bas dans sa partie vide */
     const q = { x: r1.r - marge, y: (p1.y + r1.b) / 2 + 20 };
-    d += `C${f(p1.x + (q.x - p1.x) * .55)} ${f(p1.y + 2)} ${f(q.x)} ${f(p1.y + 6)} ${f(q.x)} ${f(q.y)}`;
+    /* Sur téléphone la carte est pleine de texte : le fil suit le haut puis le bord droit, dans la marge */
+    const versBord = (p, c, y) => large
+      ? `C${f(p.x + (c - p.x) * .55)} ${f(p.y + 2)} ${f(c)} ${f(p.y + 6)} ${f(c)} ${f(y)}`
+      : `L${f(c - 20)} ${f(p.y)}C${f(c - 5)} ${f(p.y)} ${f(c)} ${f(p.y + 6)} ${f(c)} ${f(p.y + 22)}L${f(c)} ${f(y)}`;
+    d += versBord(p1, q.x, q.y);
     /* Sous la carte, le fil revient se piquer sur la deuxième punaise */
-    d += `C${f(q.x)} ${f(r1.b + 14)} ${f(p2.x + 150)} ${f(p2.y - 34)} ${f(p2.x)} ${f(p2.y)}`;
+    d += `C${f(q.x)} ${f(r1.b + 14)} ${f(p2.x + (large ? 150 : 90))} ${f(p2.y - 34)} ${f(p2.x)} ${f(p2.y)}`;
     /* Sortie : le long du haut de la deuxième carte, puis dans la gouttière et vers la droite */
     const g = { x: large ? r2.r + 28 : r2.r - marge, y: r2.b - 20 };
     const fin = { x: W + 40, y: Math.min(H - 40, r2.b + (large ? 150 : 34)) };
-    d += `C${f(p2.x + (g.x - p2.x) * .6)} ${f(p2.y + 2)} ${f(g.x)} ${f(p2.y + 10)} ${f(g.x)} ${f(g.y)}`;
+    d += large ? `C${f(p2.x + (g.x - p2.x) * .6)} ${f(p2.y + 2)} ${f(g.x)} ${f(p2.y + 10)} ${f(g.x)} ${f(g.y)}` : versBord(p2, g.x, g.y);
     d += `C${f(g.x)} ${f(r2.b + (large ? 90 : 14))} ${f(W * .82)} ${f(fin.y + (large ? 10 : 0))} ${f(fin.x)} ${f(fin.y)}`;
     fil.setAttribute('d', d);
     punaises.forEach((g2, i) => {

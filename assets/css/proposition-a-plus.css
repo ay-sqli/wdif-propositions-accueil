@@ -92,7 +92,7 @@
   clip-path: inset(calc((1 - var(--o)) * 100%) 0 0 round 999px 999px 10px 10px);
 }
 .a-ligne-img img { width: 100%; height: 100%; object-fit: cover; scale: calc(1.25 - var(--o) * .25); }
-.a-ligne .a-nom { translate: calc((1 - var(--o)) * 34px) 0; }
+.a-ligne .a-nom-t { translate: calc((1 - var(--o)) * 34px) 0; }
 @media (min-width: 1001px) {
   .a-ligne { grid-template-columns: clamp(96px, 9vw, 140px) 56px minmax(0, 5fr) minmax(0, 4fr) minmax(0, 2.6fr) 40px; }
   .a-ligne-img { grid-row: auto; width: 100%; }

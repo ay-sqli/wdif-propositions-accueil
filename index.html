@@ -113,6 +113,8 @@
     .commun ul { grid-template-columns: 1fr; }
   }
 </style>
+<link rel="stylesheet" href="assets/css/telephone.css">
+<script src="assets/js/barre.js" defer></script>
 </head>
 <body>
 <!-- icones:debut -->
@@ -187,7 +189,7 @@
       <span class="eyebrow">Refonte du site · 10 décembre 2026</span>
       <h1 class="display">Trois propositions pour la page d'<em>accueil</em></h1>
     </div>
-    <p class="lede">Les trois reprennent le contenu du wireframe validé, dans la direction retenue : chaleureuse et communautaire, avec de grands titres. Elles ont la même palette, les mêmes polices, la même base d'icônes, de formes et d'illustrations. Ce qui change, c'est la façon de mettre les images en scène et de réagir au défilement. <a class="lien" href="#choix">Donner votre choix</a></p>
+    <p class="lede">Les trois reprennent le contenu du wireframe validé, dans la direction retenue : chaleureuse et communautaire, avec de grands titres. Elles ont la même palette, les mêmes polices, la même base d'icônes, de formes et d'illustrations. Ce qui change, c'est la façon de mettre les images en scène et de réagir au défilement. <a class="lien" href="#choix">Donner votre choix</a></p>
   </header>
   <div class="tete-geo" data-geo-auto="16" data-seed="8" style="--cols:16"></div>
 
@@ -201,10 +203,10 @@
         <h3>Au défilement</h3>
         <ul class="gestes" role="list">
           <li><svg class="ic" aria-hidden="true"><use href="#i-arche"/></svg><span>L'arche s'agrandit jusqu'à remplir l'écran, puis le texte des programmes apparaît sur la photo.</span></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-programmes"/></svg><span>Les programmes en grande liste ; au survol, une photo suit le curseur.</span></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-don"/></svg><span>La porte « Soutenir » garde sa photo fixe pendant qu'on lit les trois façons d'aider.</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-programmes"/></svg><span>Les programmes en grande liste ; au survol, une photo suit le curseur.</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-don"/></svg><span>La porte « Soutenir » garde sa photo fixe pendant qu'on lit les trois façons d'aider.</span></li>
           <li><svg class="ic" aria-hidden="true"><use href="#i-fleche-bas"/></svg><span>Sur les écrans assez hauts, le pied de page se découvre comme un rideau, avec le nom sur toute la largeur.</span></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-eclat"/></svg><span>Des colonnes de photos, de formes et d'illustrations glissent à des vitesses différentes ; une frise de formes ouvre et ferme la page.</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-eclat"/></svg><span>Des colonnes de photos, de formes et d'illustrations glissent à des vitesses différentes ; une frise de formes ouvre et ferme la page.</span></li>
         </ul>
         <div class="choisir"><a class="btn" href="accueil-a.html">Voir la proposition A<svg class="ic fl" aria-hidden="true"><use href="#i-fleche"/></svg></a><a class="btn btn--ghost" href="#choix" data-choisir="A"><svg class="ic" aria-hidden="true"><use href="#i-coeur"/></svg>Je choisis A</a></div>
       </div>
@@ -214,14 +216,14 @@
       <div>
         <span class="prop-lettre">Proposition A+ <span class="prop-neuf">Nouvelle · 18 décembre 2026</span></span>
         <h2>Seuil, <em>en mouvement</em></h2>
-        <p class="idee">Votre retour du 17 décembre : la présentation de A, avec le dynamisme de B et C. La mise en page, les sections et les textes de A ne changent pas ; seuls des mouvements s'ajoutent.</p>
+        <p class="idee">Votre retour du 17 décembre : la présentation de A, avec le dynamisme de B et C. La mise en page, les sections et les textes de A ne changent pas ; seuls des mouvements s'ajoutent.</p>
         <h3>Ce qui s'ajoute à A</h3>
         <ul class="gestes" role="list">
           <li><svg class="ic" aria-hidden="true"><use href="#i-atelier"/></svg><span>Un collage de photos et de formes se pose autour du titre, puis s'écarte au défilement (repris de C).</span></li>
           <li><svg class="ic" aria-hidden="true"><use href="#i-bulles"/></svg><span>Quand l'arche s'est ouverte, le texte posé sur la photo s'allume mot à mot (repris de B).</span></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-eclat"/></svg><span>Deux rubans de mots glissent en sens inverse avant les programmes (repris de C) ; les formes des preuves tournent.</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-eclat"/></svg><span>Deux rubans de mots glissent en sens inverse avant les programmes (repris de C) ; les formes des preuves tournent.</span></li>
           <li><svg class="ic" aria-hidden="true"><use href="#i-programmes"/></svg><span>Dans la liste des programmes, la photo de chaque ligne monte en arche quand la ligne arrive à l'écran, aussi sur téléphone.</span></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-horloge"/></svg><span>Comme les trois autres : tout suit le défilement, rien ne bouge seul.</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-horloge"/></svg><span>Comme les trois autres : tout suit le défilement, rien ne bouge seul.</span></li>
         </ul>
         <div class="choisir"><a class="btn" href="accueil-a-plus.html">Voir la proposition A+<svg class="ic fl" aria-hidden="true"><use href="#i-fleche"/></svg></a><a class="btn btn--ghost" href="#choix" data-choisir="A+"><svg class="ic" aria-hidden="true"><use href="#i-coeur"/></svg>Je choisis A+</a></div>
       </div>
@@ -231,14 +233,14 @@
       <div>
         <span class="prop-lettre">Proposition B</span>
         <h2>Récit, <em>une histoire qui se déroule</em></h2>
-        <p class="idee">La plus narrative. On lit la page comme un court film : une image, une conviction, des preuves, puis les programmes un par un.</p>
+        <p class="idee">La plus narrative. On lit la page comme un court film : une image, une conviction, des preuves, puis les programmes un par un.</p>
         <h3>Au défilement</h3>
         <ul class="gestes" role="list">
-          <li><svg class="ic" aria-hidden="true"><use href="#i-atelier"/></svg><span>Le titre porte de petites photos et formes entre ses mots. Au défilement, on entre dans la photo de l'atelier : elle grandit jusqu'au plein écran pendant que le titre s'efface.</span></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-bulles"/></svg><span>Le manifeste se remplit mot à mot, avec de petites photos dans le texte. Son texte vient de la page À propos : on peut le retirer.</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-atelier"/></svg><span>Le titre porte de petites photos et formes entre ses mots. Au défilement, on entre dans la photo de l'atelier : elle grandit jusqu'au plein écran pendant que le titre s'efface.</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-bulles"/></svg><span>Le manifeste se remplit mot à mot, avec de petites photos dans le texte. Son texte vient de la page À propos : on peut le retirer.</span></li>
           <li><svg class="ic" aria-hidden="true"><use href="#i-fleche"/></svg><span>Les quatre programmes défilent à l'horizontale pendant que l'écran reste figé.</span></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-coeur"/></svg><span>Les portes « Soutenir » se remplissent de prune au survol ; le nom monte dans le pied de page.</span></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-eclat"/></svg><span>Deux bandes de photos et de formes glissent en sens inverse ; chaque programme a son illustration.</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-coeur"/></svg><span>Les portes « Soutenir » se remplissent de prune au survol ; le nom monte dans le pied de page.</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-eclat"/></svg><span>Deux bandes de photos et de formes glissent en sens inverse ; chaque programme a son illustration.</span></li>
         </ul>
         <div class="choisir"><a class="btn" href="accueil-b.html">Voir la proposition B<svg class="ic fl" aria-hidden="true"><use href="#i-fleche"/></svg></a><a class="btn btn--ghost" href="#choix" data-choisir="B"><svg class="ic" aria-hidden="true"><use href="#i-coeur"/></svg>Je choisis B</a></div>
       </div>
@@ -248,14 +250,14 @@
       <div>
         <span class="prop-lettre">Proposition C</span>
         <h2>Atelier, <em>fait à plusieurs mains</em></h2>
-        <p class="idee">La plus chaleureuse et la plus proche des cercles de soutien : un collage de photos et de papiers découpés, comme sur la table du Coffee Talk.</p>
+        <p class="idee">La plus chaleureuse et la plus proche des cercles de soutien : un collage de photos et de papiers découpés, comme sur la table du Coffee Talk.</p>
         <h3>Au défilement</h3>
         <ul class="gestes" role="list">
           <li><svg class="ic" aria-hidden="true"><use href="#i-cafe"/></svg><span>Les pièces du collage s'écartent autour du titre.</span></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-eclat"/></svg><span>Deux rubans de mots glissent en sens inverse ; les fiches de preuves pivotent pour se poser.</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-eclat"/></svg><span>Deux rubans de mots glissent en sens inverse ; les fiches de preuves pivotent pour se poser.</span></li>
           <li><svg class="ic" aria-hidden="true"><use href="#i-programmes"/></svg><span>Les programmes s'empilent comme des feuilles posées les unes sur les autres.</span></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-calendrier"/></svg><span>Dans l'agenda, un fil se tend d'une punaise à l'autre en traversant les fiches ; dans « Soutenir », deux mains se tapent dans la main.</span></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-eclat"/></svg><span>Un mur de photos et de papiers découpés, posés de travers ; des illustrations collées sur les programmes.</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-calendrier"/></svg><span>Dans l'agenda, un fil se tend d'une punaise à l'autre en traversant les fiches ; dans « Soutenir », deux mains se tapent dans la main.</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-eclat"/></svg><span>Un mur de photos et de papiers découpés, posés de travers ; des illustrations collées sur les programmes.</span></li>
         </ul>
         <div class="choisir"><a class="btn" href="accueil-c.html">Voir la proposition C<svg class="ic fl" aria-hidden="true"><use href="#i-fleche"/></svg></a><a class="btn btn--ghost" href="#choix" data-choisir="C"><svg class="ic" aria-hidden="true"><use href="#i-coeur"/></svg>Je choisis C</a></div>
       </div>
@@ -265,8 +267,8 @@
   <section class="commun" aria-labelledby="t-commun">
     <h2 id="t-commun">Ce qui ne change pas</h2>
     <ul role="list">
-      <li><svg class="ic" aria-hidden="true"><use href="#i-programmes"/></svg><b>Le contenu validé</b><p>Les mêmes sections dans le même ordre : accueil, ce que fait WDIF, preuves, programmes, agenda et nouvelles, soutenir, aide d'urgence, pied de page.</p></li>
-      <li><svg class="ic" aria-hidden="true"><use href="#i-coeur"/></svg><b>« Faire un don » toujours visible</b><p>Le bouton reste dans l'en-tête. Les dons passent par Zeffy ; WDIF ne remet pas de reçu fiscal, et la page le dit.</p></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-programmes"/></svg><b>Le contenu validé</b><p>Les mêmes sections dans le même ordre : accueil, ce que fait WDIF, preuves, programmes, agenda et nouvelles, soutenir, aide d'urgence, pied de page.</p></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-coeur"/></svg><b>« Faire un don » toujours visible</b><p>Le bouton reste dans l'en-tête. Les dons passent par Zeffy ; WDIF ne remet pas de reçu fiscal, et la page le dit.</p></li>
       <li><svg class="ic" aria-hidden="true"><use href="#i-horloge"/></svg><b>Rien ne bouge tout seul</b><p>Le mouvement suit le défilement. Aucune animation automatique ne dure plus de 5 secondes, et tout s'affiche sans mouvement si l'appareil le demande.</p></li>
       <li><svg class="ic" aria-hidden="true"><use href="#i-bouee"/></svg><b>L'aide d'urgence</b><p>Le rappel du 211 et du 911 reste sur l'accueil, sur une fiche de papier bien visible, avec des numéros cliquables sur téléphone.</p></li>
       <li><svg class="ic" aria-hidden="true"><use href="#i-eclat"/></svg><b>Icônes, formes et illustrations</b><p>37 icônes dessinées pour WDIF, qui se tracent à leur arrivée à l'écran, une famille de formes géométriques et sept illustrations animées, toutes à la charte. <a class="lien" href="icones.html">Voir la bibliothèque</a></p></li>
@@ -283,8 +285,8 @@
       <div>
         <p class="lede">Regardez les trois propositions, sur ordinateur et sur téléphone, puis répondez ici en quelques minutes.</p>
         <ol class="cf-etapes" role="list">
-          <li>Ouvrir A, A+, B et C (la barre en bas de l'écran passe de l'une à l'autre).</li>
-          <li>Répondre aux questions ci-dessous : seule la première est obligatoire.</li>
+          <li>Ouvrir A, A+, B et C (la barre en bas de l'écran passe de l'une à l'autre ; sur téléphone, elle revient quand on remonte un peu).</li>
+          <li>Répondre aux questions ci-dessous : seule la première est obligatoire.</li>
           <li>Copier votre réponse et nous l'envoyer par courriel.</li>
         </ol>
       </div>
@@ -293,7 +295,7 @@
     <form class="cf" id="cf" novalidate>
       <div class="cf-questions">
         <fieldset>
-          <legend><span class="no">01</span>Quelle proposition garder ?</legend>
+          <legend><span class="no">01</span>Quelle proposition garder ?</legend>
           <div class="cf-cartes">
             <label class="cf-carte"><input type="radio" name="proposition" value="A · Seuil"><img src="assets/img/apercus/accueil-a.jpg" alt="" width="1200" height="750" loading="lazy"><span class="coche" aria-hidden="true"></span> <span class="l">Proposition A</span> <b>Seuil</b> <small>Calme et éditoriale, une porte qui s'ouvre</small></label>
             <label class="cf-carte"><input type="radio" name="proposition" value="A+ · Seuil en mouvement"><img src="assets/img/apercus/accueil-a-plus.jpg" alt="" width="1200" height="750" loading="lazy"><span class="coche" aria-hidden="true"></span> <span class="l">Proposition A+</span> <b>Seuil en mouvement</b> <small>La présentation de A, le dynamisme de B et C</small></label>
@@ -301,7 +303,7 @@
             <label class="cf-carte"><input type="radio" name="proposition" value="C · Atelier"><img src="assets/img/apercus/accueil-c.jpg" alt="" width="1200" height="750" loading="lazy"><span class="coche" aria-hidden="true"></span> <span class="l">Proposition C</span> <b>Atelier</b> <small>Chaleureuse, un collage fait à plusieurs mains</small></label>
             <label class="cf-carte"><input type="radio" name="proposition" value="Un mélange"><span class="cf-mix-geo" data-geo="demi.or.prune quart.terra.sable/90 rond.prune.or3 feuille.prune1.prune/90 eclat.or.prune9 arche.terra.sable2 coins.prune.terra2 pilule.or.prune" style="--cols:4"></span><span class="coche" aria-hidden="true"></span> <span class="l">A, B ou C</span> <b>Un mélange</b> <small>Des éléments de plusieurs propositions</small></label>
           </div>
-          <label class="cf-champ" for="cf-melange">Pour un mélange, ou pour préciser : quels éléments garder de chaque proposition ?
+          <label class="cf-champ" for="cf-melange">Pour un mélange, ou pour préciser : quels éléments garder de chaque proposition ?
             <textarea id="cf-melange" name="melange" rows="3" placeholder="Par exemple : le haut de page de A, les programmes de B, le mur de photos de C"></textarea>
           </label>
         </fieldset>
@@ -317,7 +319,7 @@
         </fieldset>
 
         <fieldset>
-          <legend><span class="no">03</span>Le texte « Notre conviction »</legend>
+          <legend><span class="no">03</span>Le texte « Notre conviction »</legend>
           <p class="cf-aide">Dans la proposition B, ce texte de la page À propos apparaît aussi sur l'accueil et se remplit mot à mot.</p>
           <div class="cf-options">
             <label class="cf-option"><input type="radio" name="manifeste" value="Oui, sur l'accueil">Oui, sur l'accueil</label>
@@ -328,13 +330,13 @@
 
         <fieldset>
           <legend><span class="no">04</span>Les photos</legend>
-          <p class="cf-aide">Les images des maquettes sont provisoires : des photos libres de droits (Unsplash) et des images générées par IA. Le site aura de vraies photos de WDIF, prises avec l'accord écrit des personnes photographiées.</p>
+          <p class="cf-aide">Les images des maquettes sont provisoires : des photos libres de droits (Unsplash) et des images générées par IA. Le site aura de vraies photos de WDIF, prises avec l'accord écrit des personnes photographiées.</p>
           <div class="cf-options">
             <label class="cf-option"><input type="radio" name="photos" value="Nous avons déjà des photos utilisables">Nous avons déjà des photos</label>
             <label class="cf-option"><input type="radio" name="photos" value="Nous pouvons organiser une séance photo">Nous pouvons organiser une séance</label>
             <label class="cf-option"><input type="radio" name="photos" value="Il faut en parler">Il faut en parler</label>
           </div>
-          <label class="cf-champ" for="cf-photos-note">Précisions : un atelier à photographier, une date, des participantes d'accord…
+          <label class="cf-champ" for="cf-photos-note">Précisions : un atelier à photographier, une date, des participantes d'accord…
             <textarea id="cf-photos-note" name="photos_note" rows="2"></textarea>
           </label>
         </fieldset>
@@ -362,7 +364,7 @@
     </form>
   </section>
 
-  <p class="note-ia">Les maquettes se regardent sur ordinateur et sur téléphone. Elles ne sont pas encore reliées aux autres pages : les liens du menu et des programmes ne mènent nulle part pour l'instant.</p>
+  <p class="note-ia">Les maquettes se regardent sur ordinateur et sur téléphone. Elles ne sont pas encore reliées aux autres pages : les liens du menu et des programmes ne mènent nulle part pour l'instant.</p>
 </main>
 
 <nav class="propbar" aria-label="Comparer les propositions">

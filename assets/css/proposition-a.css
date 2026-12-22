@@ -109,12 +109,14 @@ main { position: relative; z-index: 1; background: var(--page-bg, var(--papier))
 .a-ligne::before { content: ""; position: absolute; inset: 0 calc(var(--gut) * -1); background: var(--sable-200); transform: scaleY(0); transform-origin: 50% 100%; transition: transform .6s var(--ease-out); z-index: -1; }
 .a-ligne:hover::before, .a-ligne:focus-within::before { transform: scaleY(1); }
 .a-no { font-family: var(--f-titre); font-style: italic; font-size: 20px; color: var(--terracotta-700); font-variation-settings: "SOFT" 100, "WONK" 1; }
-.a-nom { font-family: var(--f-titre); font-weight: 360; font-size: clamp(30px, 3.5vw, 60px); line-height: 1; letter-spacing: -0.025em; color: var(--prune); transition: transform .7s var(--ease-out); }
+.a-nom { font-family: var(--f-titre); font-weight: 360; font-size: clamp(30px, 3.5vw, 60px); line-height: 1; letter-spacing: -0.025em; color: var(--prune); }
+/* Le glissement porte sur le texte, pas sur .a-nom : sinon la zone cliquable (a::after) se réduit au nom */
+.a-nom-t { display: inline-block; transition: transform .7s var(--ease-out); }
 .a-nom a { text-decoration: none; }
 .a-nom a::after { content: ""; position: absolute; inset: 0; z-index: 2; }
 .a-nom a:focus-visible { outline: none; }
 .a-ligne:has(a:focus-visible) { outline: 3px solid var(--or); outline-offset: 4px; border-radius: 8px; }
-.a-ligne:hover .a-nom { transform: translateX(18px); }
+.a-ligne:hover .a-nom-t { transform: translateX(18px); }
 .a-ligne .a-desc { font-size: 15.5px; line-height: 1.5; color: var(--encre); max-width: 30em; }
 .a-infos { display: grid; gap: 2px; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--gris); }
 .a-infos b { color: var(--prune); font-weight: 800; }

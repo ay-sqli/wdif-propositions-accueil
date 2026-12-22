@@ -19,6 +19,8 @@
 <script src="assets/js/icones-anim.js" defer></script>
 <script src="assets/js/motion.js" defer></script>
 <script src="assets/js/fil-agenda.js" defer></script>
+<link rel="stylesheet" href="assets/css/telephone.css">
+<script src="assets/js/barre.js" defer></script>
 </head>
 <body>
 <!-- icones:debut -->
@@ -122,7 +124,7 @@
   </nav>
   <div class="mm-bas">
     <p class="lang"><svg class="ic" aria-hidden="true"><use href="#i-langue"/></svg><span aria-current="true">FR</span><span aria-hidden="true">·</span><a href="#" lang="en" hreflang="en">EN</a></p>
-    <p class="mm-mail"><svg class="ic" aria-hidden="true"><use href="#i-courriel"/></svg>info@wdifondation.org</p>
+    <a class="mm-mail" href="mailto:info@wdifondation.org"><svg class="ic" aria-hidden="true"><use href="#i-courriel"/></svg>info@wdifondation.org</a>
   </div>
 </div>
 
@@ -140,7 +142,7 @@
     <div class="c-piece c-p8" style="--i:7" aria-hidden="true"><div></div></div>
 
     <div class="c-hero-txt">
-      <span class="c-etiquette" data-reveal="scale"><svg class="ic" aria-hidden="true"><use href="#i-lieu"/></svg>Grand Moncton · En français et en anglais</span>
+      <span class="c-etiquette" data-reveal="scale"><svg class="ic" aria-hidden="true"><use href="#i-lieu"/></svg><span><span class="nw">Grand Moncton</span> <span class="sep">·</span> <span class="nw">En français et en anglais</span></span></span>
       <h1 id="t-hero" class="display" data-split>Nous accompagnons les femmes immigrantes vers <span class="nw">l'<span class="c-trait"><em>emploi</em><svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C 40 2, 80 12, 120 6 S 190 2, 198 7" pathLength="1" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span></span> et <span class="nw">l'<em>entrepreneuriat</em>.</span></h1>
       <p class="lede" data-reveal="up" style="--delay: 600ms">Cercles de soutien, cercles d'anglais, accompagnement individuel et mentorat, gratuits ou à petit prix, à Moncton et en ligne.</p>
       <div class="c-actions" data-reveal="up" style="--delay: 750ms">
@@ -166,8 +168,8 @@
         <p class="muted" data-reveal="up">Constitué au fédéral le 19 août 2025, à Moncton.</p>
       </div>
       <ul class="c-fiches" role="list" data-progress="enter" data-reduce-p="1" data-observe>
-        <li class="c-fiche"><span class="c-tampon" data-geo="eclat.or" style="--cols:1"></span><svg class="ic ic--preuve" aria-hidden="true"><use href="#i-programmes"/></svg><b data-count="4">4</b><span>programmes gratuits ou à 50 $</span></li>
-        <li class="c-fiche"><span class="c-tampon" data-geo="demi.terra" style="--cols:1"></span><svg class="ic ic--preuve" aria-hidden="true"><use href="#i-entente"/></svg><b class="mot">AIAC-NB</b><span>entente « Alliance francophone inclusive »</span></li>
+        <li class="c-fiche"><span class="c-tampon" data-geo="eclat.or" style="--cols:1"></span><svg class="ic ic--preuve" aria-hidden="true"><use href="#i-programmes"/></svg><b data-count="4">4</b><span>programmes gratuits ou à 50 $</span></li>
+        <li class="c-fiche"><span class="c-tampon" data-geo="demi.terra" style="--cols:1"></span><svg class="ic ic--preuve" aria-hidden="true"><use href="#i-entente"/></svg><b class="mot">AIAC-NB</b><span>entente « Alliance francophone inclusive »</span></li>
         <li class="c-fiche"><span class="c-tampon" data-geo="rond.prune" style="--cols:1"></span><svg class="ic ic--preuve" aria-hidden="true"><use href="#i-groupe"/></svg><b data-count="2">2</b><span>cohortes de cercles d'anglais depuis août 2026</span></li>
         <li class="c-fiche"><span class="c-tampon" data-geo="quart.or/90" style="--cols:1"></span><svg class="ic ic--preuve" aria-hidden="true"><use href="#i-sceau"/></svg><b class="mot">1725150-5</b><span>organisme constitué au fédéral</span></li>
       </ul>
@@ -196,7 +198,7 @@
           <div>
             <span class="no" aria-hidden="true">02</span>
             <h3><a href="#">Cercles de conversation en anglais</a></h3>
-            <ul class="tags" role="list"><li class="tag tag--prix"><svg class="ic" aria-hidden="true"><use href="#i-prix"/></svg>50 $ · 13 semaines</li><li class="tag"><svg class="ic" aria-hidden="true"><use href="#i-enligne"/></svg>En ligne</li><li class="tag"><svg class="ic" aria-hidden="true"><use href="#i-langue"/></svg>Anglais</li></ul>
+            <ul class="tags" role="list"><li class="tag tag--prix"><svg class="ic" aria-hidden="true"><use href="#i-prix"/></svg>50 $ · 13 semaines</li><li class="tag"><svg class="ic" aria-hidden="true"><use href="#i-enligne"/></svg>En ligne</li><li class="tag"><svg class="ic" aria-hidden="true"><use href="#i-langue"/></svg>Anglais</li></ul>
             <p>Pratiquer l'anglais du quotidien et du travail en petit groupe, avec une entrevue simulée à la fin.</p>
             <span class="lien" aria-hidden="true">Voir le programme <svg class="ic fl" aria-hidden="true"><use href="#i-fleche"/></svg></span>
           </div>
@@ -231,7 +233,7 @@
     <div class="container">
       <div class="c-mur-tete">
         <h2 id="t-mur" class="h2" data-split>Le mur de <em>l'atelier</em></h2>
-        <p data-reveal="up">Des ateliers de collage aux cercles d'anglais en ligne : la vie de nos programmes, à Moncton et à distance.</p>
+        <p data-reveal="up">Des ateliers de collage aux cercles d'anglais en ligne : la vie de nos programmes, à Moncton et à distance.</p>
       </div>
       <div class="c-mur-geo" data-geo="img:assets/img/photos/groupe-sourires.jpg:arrondi@2x2 demi.terra.sable2 img:assets/img/photos/mains-argile.jpg:arche quart.prune.or3/90 img:assets/img/photos/tablette-sourire.jpg:arrondi:50%_30%@1x2 img:assets/img/photos/haiti-madam-felix.jpg:rond:56%_58% img:assets/img/photos/portrait-hijab-vert.jpg:feuille:50%_25% rond.terra.vide img:assets/img/photos/deux-amies-rires.jpg:arrondi:50%_30%@2x1 img:assets/img/photos/tour-potier.jpg:rond feuille.prune1.vide img:assets/img/photos/deux-amies-terrasse.jpg:arrondi@2x1 img:assets/img/photos/haiti-foulard-fleuri.jpg:arche:30%_50% img:assets/img/photos/artisane-marche.jpg:arche:40%_50% img:assets/img/photos/haiti-portrait-serre.jpg:feuille:42%_45% img:assets/img/photos/deux-tasses.jpg:arrondi@2x1 oeil.or3.terra" style="--cols:6;--gap:16px"></div>
     </div>
@@ -247,14 +249,14 @@
           <ul class="c-notes" role="list" data-stagger>
             <li class="c-note" data-reveal="scale">
               <p class="date"><b data-count="15">15</b><small>janv. 2027</small></p>
-              <h4>Coffee Talk : atelier collage</h4>
+              <h4>Coffee Talk : atelier collage</h4>
               <p class="meta"><span><svg class="ic" aria-hidden="true"><use href="#i-lieu"/></svg>Moncton</span><span><svg class="ic" aria-hidden="true"><use href="#i-prix"/></svg>Gratuit</span><span><svg class="ic" aria-hidden="true"><use href="#i-langue"/></svg>En français</span></p>
               <a class="btn btn--sm" href="#"><svg class="ic" aria-hidden="true"><use href="#i-calendrier"/></svg>S'inscrire<span class="sr-only"> à l'atelier collage du 15 janvier</span></a>
             </li>
             <li class="c-note" data-reveal="scale">
               <p class="date saison"><b>Hiver</b><small>2027</small></p>
               <h4>Cercles d'anglais, 3<sup>e</sup> cohorte</h4>
-              <p class="meta"><span><svg class="ic" aria-hidden="true"><use href="#i-enligne"/></svg>En ligne</span><span><svg class="ic" aria-hidden="true"><use href="#i-prix"/></svg>50 $ pour 13 semaines</span></p>
+              <p class="meta"><span><svg class="ic" aria-hidden="true"><use href="#i-enligne"/></svg>En ligne</span><span><svg class="ic" aria-hidden="true"><use href="#i-prix"/></svg>50 $ pour 13 semaines</span></p>
               <a class="btn btn--sm" href="#"><svg class="ic" aria-hidden="true"><use href="#i-calendrier"/></svg>S'inscrire<span class="sr-only"> à la 3e cohorte des cercles d'anglais</span></a>
             </li>
           </ul>
@@ -262,9 +264,9 @@
         <div>
           <h3 class="eyebrow c-st"><svg class="ic" aria-hidden="true"><use href="#i-annonce"/></svg>Nouvelles</h3>
           <ul class="c-coupures" role="list" data-stagger>
-            <li data-reveal="up"><a href="#"><svg class="ic ic-news" aria-hidden="true"><use href="#i-entente"/></svg><time datetime="2026-09-29">29 septembre 2026</time><h4>Entente « Alliance francophone inclusive » avec l'AIAC-NB</h4></a></li>
+            <li data-reveal="up"><a href="#"><svg class="ic ic-news" aria-hidden="true"><use href="#i-entente"/></svg><time datetime="2026-09-29">29 septembre 2026</time><h4>Entente « Alliance francophone inclusive » avec l'AIAC-NB</h4></a></li>
             <li data-reveal="up"><a href="#"><svg class="ic ic-news" aria-hidden="true"><use href="#i-ordinateur"/></svg><time datetime="2026">2026</time><h4>Quatre ordinateurs portables de l'Electronic Recycling Association</h4></a></li>
-            <li data-reveal="up"><a href="#"><svg class="ic ic-news" aria-hidden="true"><use href="#i-finances"/></svg><time datetime="2026-08-29">29 août 2026</time><h4>Séance gratuite : mieux comprendre vos finances au Canada</h4></a></li>
+            <li data-reveal="up"><a href="#"><svg class="ic ic-news" aria-hidden="true"><use href="#i-finances"/></svg><time datetime="2026-08-29">29 août 2026</time><h4>Séance gratuite : mieux comprendre vos finances au Canada</h4></a></li>
           </ul>
           <a class="lien" href="#" style="margin-top: 26px">Toutes les nouvelles <svg class="ic fl" aria-hidden="true"><use href="#i-fleche"/></svg></a>
         </div>
@@ -284,25 +286,25 @@
       <ol class="c-decoupes" role="list" data-stagger>
         <li class="c-decoupe" data-reveal="up">
           <h3><svg class="ic ic--porte" aria-hidden="true"><use href="#i-don"/></svg>Faire un <em>don</em></h3>
-          <p>Chaque don couvre des frais réels : une formation, un enregistrement d'entreprise.</p>
-          <p class="note">Paiement sécurisé sur Zeffy. Pas de reçu fiscal : WDIF n'est pas un organisme de bienfaisance enregistré.</p>
+          <p>Chaque don couvre des frais réels : une formation, un enregistrement d'entreprise.</p>
+          <p class="note">Paiement sécurisé sur Zeffy. Pas de reçu fiscal : WDIF n'est pas un organisme de bienfaisance enregistré.</p>
           <a class="btn btn--clair" href="#" data-magnetic>Faire un don <svg class="ic fl" aria-hidden="true"><use href="#i-fleche"/></svg></a>
         </li>
         <li class="c-decoupe" data-reveal="up">
           <h3><svg class="ic ic--porte" aria-hidden="true"><use href="#i-temps"/></svg>Donner de votre temps</h3>
-          <p>Bénévolat, mentorat, témoignage : quelques heures par mois suffisent.</p>
+          <p>Bénévolat, mentorat, témoignage : quelques heures par mois suffisent.</p>
           <a class="btn" href="#">S'impliquer <svg class="ic fl" aria-hidden="true"><use href="#i-fleche"/></svg></a>
         </li>
         <li class="c-decoupe" data-reveal="up">
           <h3><svg class="ic ic--porte" aria-hidden="true"><use href="#i-partenaire"/></svg>Devenir partenaire</h3>
-          <p>Employeurs et organismes : un stage, une première expérience canadienne, un local.</p>
+          <p>Employeurs et organismes : un stage, une première expérience canadienne, un local.</p>
           <a class="btn" href="#">Proposer un partenariat <svg class="ic fl" aria-hidden="true"><use href="#i-fleche"/></svg></a>
         </li>
       </ol>
       <aside class="urgence c-urgence" aria-label="En cas d'urgence" data-reveal="up">
         <span class="scotch" aria-hidden="true"></span>
         <span class="urg-tampon" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-bouee"/></svg><b>211</b></span>
-        <p><strong>Vous êtes sans logement ou en situation d'urgence ?</strong> Composez le <a href="tel:211">211</a> : gratuit, 24 h sur 24, en français et en anglais, pour être orientée vers les services du Nouveau-Brunswick. En cas de danger, composez le <a href="tel:911">911</a>.</p>
+        <p><strong>Vous êtes sans logement ou en situation d'urgence ?</strong> Composez le <a href="tel:211">211</a> : gratuit, 24 h sur 24, en français et en anglais, pour être orientée vers les services du Nouveau-Brunswick. En cas de danger, composez le <a href="tel:911">911</a>.</p>
       </aside>
     </div>
   </section>
@@ -317,11 +319,11 @@
       <div>
         <img class="ft-embleme" src="assets/logo/wdif-embleme.svg" alt="" width="88" height="88">
         <h2>Women Deserve It Foundation</h2>
-        <p class="ft-note">Organisme sans but lucratif constitué sous le régime fédéral le 19 août 2025 · Corporations Canada n° 1725150-5</p>
+        <p class="ft-note">Organisme sans but lucratif constitué sous le régime fédéral le 19 août 2025 · Corporations Canada n° 1725150-5</p>
       </div>
       <div>
         <h2>Nous trouver</h2>
-        <address class="ft-adr"><span><svg class="ic" aria-hidden="true"><use href="#i-lieu"/></svg><span>110-469 Maplehurst Drive<br>Moncton (Nouveau-Brunswick) E1G 6K4</span></span><a href="mailto:info@wdifondation.org"><svg class="ic" aria-hidden="true"><use href="#i-courriel"/></svg><span>info@wdifondation.org</span></a></address>
+        <address class="ft-adr"><span><svg class="ic" aria-hidden="true"><use href="#i-lieu"/></svg><span>110-469 Maplehurst Drive<br>Moncton (Nouveau-Brunswick) E1G 6K4</span></span><a href="mailto:info@wdifondation.org"><svg class="ic" aria-hidden="true"><use href="#i-courriel"/></svg><span>info@wdifondation.org</span></a></address>
       </div>
       <div>
         <h2>Le site</h2>
@@ -334,7 +336,7 @@
     </div>
     <div class="ft-legal">
       <p>© 2026 Women Deserve It Foundation</p>
-      <p class="ft-note">Proposition C · photos Unsplash et images générées par IA (Gemini), provisoires : à remplacer par de vraies photos, avec l'accord écrit des participantes. <a href="credits.html">Crédits photo</a></p>
+      <p class="ft-note">Proposition C · photos Unsplash et images générées par IA (Gemini), provisoires : à remplacer par de vraies photos, avec l'accord écrit des participantes. <a href="credits.html">Crédits photo</a></p>
     </div>
   </div>
 </footer>

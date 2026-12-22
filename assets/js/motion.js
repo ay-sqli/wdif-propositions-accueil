@@ -19,9 +19,9 @@
       [...node.childNodes].forEach(n => {
         if (n.nodeType === 3) {
           const frag = document.createDocumentFragment();
-          n.textContent.split(/(\s+)/).forEach(part => {
+          n.textContent.split(/([ \n\t\r]+)/).forEach(part => {
             if (!part) return;
-            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+            if (/^[ \n\t\r]+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
             const w = document.createElement('span'); w.className = 'w';
             const wi = document.createElement('span'); wi.className = 'wi'; wi.textContent = part;
             w.appendChild(wi); frag.appendChild(w);

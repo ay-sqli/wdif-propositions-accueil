@@ -1,0 +1,314 @@
+/* WDIF · Téléphone (22 décembre 2026)
+   Corrections de l'audit mobile, pour toutes les pages : A, A+, B, C, page d'ensemble, charte, crédits.
+   Chargée en dernier. Tout est dans des « media queries » : sur ordinateur, rien ne change.
+   1. Commun (en-tête, menu, barre, cibles tactiles, pied de page)   2. A et A+   3. B   4. C
+   5. Page d'ensemble, charte, crédits   6. Téléphone à l'horizontale */
+
+/* ==========================================================================
+   1. Commun
+   ========================================================================== */
+
+/* ---------- Menu ouvert ---------- */
+@media (max-width: 1100px) {
+  /* Les jambages (p, q, g) étaient coupés par la ligne */
+  .menu-mobile ul { gap: 0; }
+  .menu-mobile a.mm-l { line-height: 1.3; }
+  .menu-mobile .mm-mail { min-height: 44px; color: var(--prune); font-weight: 700; text-decoration: none; }
+  .menu-mobile .lang a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
+  /* La barre de comparaison ne recouvre plus le menu */
+  body:has(.menu-mobile.is-open) .propbar { visibility: hidden; }
+}
+
+/* ---------- Cibles tactiles : 44 px au moins (téléphone et tablette) ----------
+   Pour un lien posé seul, la zone sensible déborde du texte sans rien déplacer.
+   Seulement les vrais liens : « Voir le programme » est un simple texte sur une carte déjà cliquable en entier. */
+@media (max-width: 1100px) {
+  .btn--sm, .hd-actions .btn--don { min-height: 44px; }
+  .site-header .logo { min-height: 44px; }
+  a.lien, .urgence a { position: relative; }
+  a.lien::after { content: ""; position: absolute; inset: -11px -8px; }
+  .urgence a::after { content: ""; position: absolute; inset: -9px -8px; }
+  .ft-grid ul { gap: 0; }
+  .ft-grid ul a { display: inline-flex; align-items: center; min-height: 44px; }
+  .ft-adr > a { min-height: 44px; align-items: center; }
+  .ft-adr > a .ic { margin-top: 0; }
+  /* B : toute la nouvelle est cliquable, comme dans A et C */
+  .b-news article { position: relative; }
+  .b-news h4 a::after { content: ""; position: absolute; inset: 0; }
+}
+
+/* ---------- Barre de comparaison : elle s'efface pendant la lecture (assets/js/barre.js) ---------- */
+@media (max-width: 900px), (max-height: 560px) {
+  .propbar { bottom: calc(12px + env(safe-area-inset-bottom, 0px)); transition: transform .45s var(--ease-out); }
+  .propbar.est-cachee { transform: translate(-50%, calc(100% + 40px)); }
+  .propbar a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 12px; }
+}
+
+/* Sept liens ne tiennent pas : sur la charte, le lien « Charte » (la page ouverte) s'efface comme sur les autres pages */
+@media (max-width: 480px) { .propbar a[href="icones.html"] { display: none; } }
+
+@media (max-width: 760px) {
+  :root { --hd-h: 64px; }
+  html { scroll-padding-top: 76px; }
+  main { overflow-x: clip; }
+
+  /* Pied de page : l'adresse, puis « Le site » et « Nous suivre » côte à côte ; la place de la barre est gardée en bas */
+  .site-footer { padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
+  .ft-grid { grid-template-columns: 1fr 1fr; gap: 30px 20px; }
+  .ft-grid > div:nth-child(-n+2) { grid-column: 1 / -1; }
+  .ft-grid > div:first-child { display: grid; grid-template-columns: 60px 1fr; gap: 14px 16px; align-items: center; }
+  .ft-grid > div:first-child > h2 { margin: 0; line-height: 1.45; }
+  .ft-grid > div:first-child > :not(.ft-embleme):not(h2) { grid-column: 1 / -1; }
+  .ft-embleme { width: 60px; height: 60px; margin: 0; }
+  .ft-grid h2 { margin-bottom: 6px; }
+  .ft-grid ul { gap: 0; }
+  .ft-grid ul a { display: inline-flex; align-items: center; min-height: 44px; }
+  .ft-adr { gap: 4px; }
+  .ft-adr > a { min-height: 44px; align-items: center; }
+  .ft-adr > a .ic { margin-top: 0; }
+  .ft-legal { margin-top: 36px; }
+  .ft-legal a { position: relative; }
+  .ft-legal a::after { content: ""; position: absolute; inset: -12px -8px; }
+}
+
+/* ---------- En-tête : le nom sur une seule ligne, à côté du bouton de don ---------- */
+@media (max-width: 400px) { :root { --gut: 16px; } }
+@media (max-width: 640px) {
+  .hd-inner { gap: 10px; }
+  .site-header.is-scrolled .hd-inner { height: 58px; }
+  .hd-actions { flex: none; gap: 6px; }
+  .hd-actions .btn--don { padding: 0 .85em; font-size: 14px; }
+  .hd-actions .btn--don .ic, .burger .bl { display: none; }
+  .burger { width: 44px; min-height: 44px; padding: 0; justify-content: center; }
+  .logo { gap: 8px; min-width: 0; }
+  .site-header .logo-embleme, .site-header.is-scrolled .logo-embleme { width: 34px; height: 34px; }
+  .logo-nom { white-space: nowrap; }
+  /* La taille suit la place laissée par le bouton et le menu. La largeur des lettres est fixée (opsz) :
+     sinon Fraunces élargit les petites tailles et le nom repasse sur deux lignes. */
+  .site-header .logo b { font-size: clamp(13.5px, calc((100vw - 214px - 2 * var(--gut)) * .121), 18px); font-variation-settings: "opsz" 24, "SOFT" 60; }
+  .site-header .logo b i { font-variation-settings: "opsz" 24, "SOFT" 100, "WONK" 1; }
+  .site-header .logo small { font-size: 9px; letter-spacing: .28em; margin-top: 4px; }
+}
+@media (max-width: 359px) {
+  .site-header .logo-embleme, .site-header.is-scrolled .logo-embleme { width: 40px; height: 40px; }
+}
+
+/* ==========================================================================
+   2. Propositions A et A+
+   ========================================================================== */
+@media (max-width: 760px) {
+  /* Étiquettes du haut : le lieu et la date, puis les langues ; « (WDIF) » est déjà dans l'en-tête juste au-dessus */
+  .a-meta { display: flex; flex-wrap: wrap; gap: 6px 20px; padding-top: 14px; font-size: 12px; letter-spacing: .1em; }
+  .a-meta span:first-child { display: none; }
+  .a-meta span:nth-child(3) { order: 5; }
+  .a-hero-bas { margin-top: 32px; gap: 24px; }
+  .a-hero { padding-bottom: 44px; }
+
+  /* La frise glisse de 24 px : elle dépasse d'autant de chaque côté, sans trou au bord */
+  .a-frise { margin-inline: -26px; }
+
+  .a-legende { right: 16px; padding: 5px 12px; border-radius: 999px; background: rgba(43, 15, 36, .66); font-size: 12px; letter-spacing: .06em; }
+  .a-seuil-txt { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+
+  /* Moins de vide entre les sections */
+  .a-preuves { padding: 72px 0 40px; }
+  .a-preuves ul { gap: 32px 20px; }
+  .a-prog { padding: 40px 0 64px; }
+  .a-vie { padding: 64px 0 48px; }
+  .a-agenda { padding: 64px 0 40px; }
+  .a-soutien { padding: 48px 0 56px; }
+  .a-tete { padding-bottom: 20px; }
+  .a-tete > span:empty { display: none; }
+
+  .a-ligne { grid-template-columns: 84px minmax(0, 1fr); gap: 8px 16px; }
+  .a-ligne-img { width: 84px; }
+  .a-nom { font-size: clamp(22px, 7.4vw, 32px); line-height: 1.06; }
+
+  /* Mosaïque : la troisième colonne passe en bandeau de cinq, sans trou à droite */
+  .a-vie-col:nth-child(3) { grid-template-columns: minmax(0, 1fr); }
+  .a-vie-col:nth-child(3) > .geo { --cols: 5 !important; }
+  .a-vie-col:nth-child(3) .a-vie-illu { padding: 4% 14% 8%; }
+
+  .a-evt { grid-template-columns: 84px 1fr; gap: 12px 16px; align-items: start; }
+  .a-date b { font-size: 48px; }
+  .a-date.saison b { font-size: 30px; }
+
+  /* Trois portes plus compactes : l'icône devant le titre, le numéro à droite */
+  .a-soutien-media { margin-inline: auto; }
+  .a-porte { padding: 26px 0; gap: 12px; }
+  .a-porte .no { position: absolute; right: 0; top: 30px; font-size: 20px; }
+  .a-porte h3 { position: relative; padding: 0 36px 0 46px; font-size: clamp(28px, 7.8vw, 34px); line-height: 1.08; }
+  .a-porte h3 .ic--porte { position: absolute; left: 0; top: 0; width: 34px; height: 34px; margin: 0; }
+  .a-porte .btn { margin-top: 6px; }
+}
+@media (max-width: 760px) {
+  /* A+ : le nom des programmes glisse moins loin, il ne touche plus le bord de l'écran */
+  .ap-rubans + .a-prog .a-ligne .a-nom-t { translate: calc((1 - var(--o, 1)) * 12px) 0; }
+  .ap-rubans { padding: 12px 0 28px; }
+}
+
+/* ==========================================================================
+   3. Proposition B
+   ========================================================================== */
+@media (max-width: 760px) {
+  /* Haut de page : la scène commence en haut de l'écran, le titre est centré entre l'en-tête et le bas */
+  .js:not(.reduce) .b-zoom { margin-top: calc(var(--hd-h) * -1); }
+  .js:not(.reduce) .b-zoom-scene { padding-bottom: 64px; }
+  .b-hero .b-label { display: grid; justify-items: center; gap: 4px; margin-bottom: 22px; font-size: 12px; letter-spacing: .12em; }
+  .b-hero .b-label > b { display: none; }
+  .b-titre { font-size: clamp(32px, min(10.6vw, 6.6svh), 64px); line-height: 1; }
+  .b-hero .b-actions { margin-top: 28px; gap: 10px; }
+  .b-zoom-txt { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+
+  /* Manifeste : il tient en entier sur les petits écrans */
+  .b-manif-txt { font-size: clamp(24px, min(8vw, 4.3svh), 44px); line-height: 1.14; }
+  .b-manif-sticky { padding-top: 58px; }
+
+  .b-preuves { padding: 72px 0 64px; }
+  .b-preuves ul { row-gap: 36px; }
+  .b-preuve b { font-size: clamp(72px, 22vw, 110px); }
+  .b-preuve b.mot { font-size: clamp(24px, 7.4vw, 36px); }
+
+  .b-vie { padding: 64px 0 20px; }
+  .b-agenda { padding: 72px 0 64px; }
+  .b-news-titre { flex-wrap: wrap; gap: 4px 18px; margin-top: 56px; }
+  .b-soutien { padding: 64px 0 56px; }
+  .b-portes { margin-top: 36px; }
+  .b-porte-in { padding: 26px 0; gap: 12px; }
+  .b-porte .no { position: absolute; right: 0; top: 30px; font-size: 20px; }
+  .b-porte h3 { position: relative; padding: 0 36px 0 46px; font-size: clamp(28px, 7.8vw, 34px); line-height: 1.08; }
+  .b-porte h3 .ic--porte { position: absolute; left: 0; top: 0; width: 34px; height: 34px; margin: 0; }
+}
+@media (max-width: 899px) {
+  /* Programmes : les cartes s'arrêtent sur la marge de la page, le numéro et l'illustration sur la même ligne */
+  .b-prog:not(.is-pinned) { padding: 56px 0; }
+  .b-prog:not(.is-pinned) .b-track { padding-inline: var(--gut); scroll-padding-inline: var(--gut); }
+  .b-panel { grid-template-rows: auto 1fr; }
+  .b-panel-img { aspect-ratio: 3 / 2; }
+  .b-panel-txt { display: grid; grid-template-columns: 1fr auto; align-content: start; gap: 12px 16px; padding: 20px; }
+  .b-panel-txt > * { grid-column: 1 / -1; }
+  .b-panel .no { grid-column: 1; grid-row: 1; align-self: end; font-size: 56px; }
+  .b-panel-illu { grid-column: 2; grid-row: 1; width: 132px; margin: 0; padding: 8px 8px 0; border-radius: 16px; }
+  .b-panel h3 { margin-top: 4px; }
+}
+
+/* ==========================================================================
+   4. Proposition C
+   ========================================================================== */
+@media (max-width: 760px) {
+  .c-etiquette { font-size: 12px; letter-spacing: .08em; text-align: left; line-height: 1.4; }
+  .c-etiquette .nw { display: block; }
+  .c-etiquette .sep { display: none; }
+  .c-hero { padding: 128px 0 148px; }
+
+  .c-hero .lede { text-wrap: pretty; }
+
+  .c-preuves { padding: 80px 0 56px; }
+  .c-prog { padding: 40px 0 56px; }
+  .c-prog-tete { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .c-feuille { padding: 28px 22px; }
+  .c-mur { padding: 64px 0; }
+  .c-agenda { padding: 72px 0 56px; }
+  .c-soutien { padding: 64px 0 56px; }
+
+  /* Agenda : la date moins large, le texte plus long, et la punaise au-dessus du titre au lieu de dessus */
+  .c-note { grid-template-columns: 68px minmax(0, 1fr); gap: 8px 14px; padding: 44px 24px 22px 16px; }
+  .c-note .date { min-width: 0; }
+  .c-note .date b { font-size: 46px; }
+  .c-note .date.saison b { font-size: 26px; }
+  .c-note .date small { letter-spacing: .04em; }
+}
+
+/* Petit téléphone : un collage plus serré, le texte d'accueil passe au-dessus de la barre */
+@media (max-width: 760px) and (max-height: 700px) {
+  .c-hero { padding: 100px 0 132px; }
+  .c-p1 { width: 74px; } .c-p2 { width: 72px; }
+  .c-hero .display { margin-top: 18px; }
+  .c-hero .lede { margin-top: 16px; font-size: 16px; }
+  .c-actions { margin-top: 24px; }
+}
+
+/* ==========================================================================
+   5. Page d'ensemble, charte, crédits
+   ========================================================================== */
+@media (max-width: 760px) {
+  .commun h2, .trancher h2, .doc h2, .credits h2, .commun h3, .prop h3 { line-height: 1.12; }
+  .commun, .trancher, .cf-sec { margin-top: 72px; }
+  .commun { padding: 32px 22px; border-radius: 24px; }
+  .prop-lettre { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+  .prop-neuf { margin-left: 0; }
+
+  /* Formulaire de choix : la cinquième carte prend toute la largeur, les titres s'alignent après leur numéro */
+  .cf-cartes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .cf-carte:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .cf-carte:last-child:nth-child(odd) .cf-mix-geo { aspect-ratio: auto; --cols: 8 !important; }
+  .cf-carte b { font-size: 20px; }
+  .cf legend { padding-left: 38px; text-indent: -38px; line-height: 1.16; }
+  .cf legend .no { min-width: 38px; text-indent: 0; }
+  .cf-effacer { min-height: 44px; }
+
+  /* Charte */
+  .doc { padding-bottom: 104px; }
+  .doc h2 { margin-top: 56px; }
+  .regles { gap: 12px; }
+  .grille { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .carte { padding: 16px 14px; gap: 8px; align-content: start; }
+  .carte .ic { width: 36px; height: 36px; }
+  .carte code, .illus code, .logos code, .regles code, .doc .lede code { overflow-wrap: anywhere; }
+  .logos figure { min-height: 0; padding: 28px 20px 20px; }
+  .logo--grand { gap: 14px; }
+  .logo--grand b { font-size: clamp(20px, 6.2vw, 28px); font-variation-settings: "opsz" 28, "SOFT" 60; }
+  .logo--grand b i { font-variation-settings: "opsz" 28, "SOFT" 100, "WONK" 1; }
+  .logo--grand small { font-size: 11.5px; }
+  .logo--grand .logo-embleme { width: 60px; height: 60px; }
+
+  /* Crédits */
+  .credits { padding-bottom: 104px; }
+  .crs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; }
+  .cr .cr-f { overflow-wrap: anywhere; }
+}
+
+/* ==========================================================================
+   6. Téléphone à l'horizontale : peu de hauteur
+   ========================================================================== */
+@media (max-height: 500px) and (max-width: 1000px) {
+  :root { --hd-h: 56px; }
+  html { scroll-padding-top: 60px; }
+  .site-header.is-scrolled .hd-inner { height: 50px; }
+  .site-header .logo-embleme, .site-header.is-scrolled .logo-embleme { width: 34px; height: 34px; }
+
+  .menu-mobile { padding-top: calc(var(--hd-h) + 8px); padding-bottom: 16px; gap: 8px; }
+  .menu-mobile ul { grid-template-columns: 1fr 1fr; }
+  .menu-mobile a.mm-l { font-size: 28px; line-height: 1.6; }
+  .menu-mobile .mm-bas { display: flex; align-items: center; gap: 24px; }
+
+  /* La barre de comparaison garde seulement les lettres */
+  .propbar .pb-nom, .propbar .pb-note { display: none; }
+
+  .a-titre { font-size: clamp(34px, 5vw, 44px); margin-top: 18px; max-width: 24ch; }
+  .a-hero-bas { margin-top: 22px; }
+  .a-legende { padding: 5px 12px; border-radius: 999px; background: rgba(43, 15, 36, .66); }
+
+  .js:not(.reduce) .b-zoom { margin-top: calc(var(--hd-h) * -1); }
+  .js:not(.reduce) .b-zoom-scene { padding-bottom: 58px; }
+  .b-hero .b-label { margin-bottom: 8px; }
+  .b-titre { font-size: clamp(28px, 4.4vw, 40px); }
+  .b-hero .b-actions { margin-top: 14px; }
+  .b-hero .btn { min-height: 44px; }
+
+  .c-hero { padding: 24px 0 72px; }
+  .c-hero-txt { max-width: calc(100vw - 230px); padding: 0; }
+  .c-hero .display { font-size: clamp(28px, 4.4vw, 40px); margin-top: 12px; }
+  .c-hero .lede { margin-top: 12px; }
+  .c-actions { margin-top: 16px; }
+  .b-zoom-phrase { font-size: 26px; }
+  .b-zoom-lede { font-size: 15px; line-height: 1.45; }
+  .b-zoom-txt { bottom: 24px; }
+  .b-manif-sticky { padding-top: 50px; }
+  .b-manif .b-label { margin-bottom: 10px; }
+  .b-manif-txt { font-size: 24px; line-height: 1.18; max-width: none; }
+  .b-manif .b-source { margin-top: 12px; }
+
+  .a-seuil-txt { bottom: 24px; }
+  .a-seuil-lede { font-size: 26px; }
+}
