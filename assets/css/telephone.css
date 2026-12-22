@@ -132,6 +132,7 @@
   .a-evt { grid-template-columns: 84px 1fr; gap: 12px 16px; align-items: start; }
   .a-date b { font-size: 48px; }
   .a-date.saison b { font-size: 30px; }
+  .a-date small { line-height: 1.2; }
 
   /* Trois portes plus compactes : l'icône devant le titre, le numéro à droite */
   .a-soutien-media { margin-inline: auto; }
@@ -216,7 +217,7 @@
   .c-note .date { min-width: 0; }
   .c-note .date b { font-size: 46px; }
   .c-note .date.saison b { font-size: 26px; }
-  .c-note .date small { letter-spacing: .04em; }
+  .c-note .date small { letter-spacing: .04em; line-height: 1.2; }
 }
 
 /* Petit téléphone : un collage plus serré, le texte d'accueil passe au-dessus de la barre */
